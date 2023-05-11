@@ -1,5 +1,3 @@
-# Base64Url Encoding and decoding
-
 The JSON Web Signatures [RFC 7515](https://www.rfc-editor.org/rfc/rfc7515) heavily relay on a so called Base64Url encoding / decoding of binary data. 
 
 Base64Url is based upon standard Base64, but with character changes and without = padding. For details you may have a look at [*Appendix C*, RFC 7515](https://www.rfc-editor.org/rfc/rfc7515#appendix-C) of the specification. 
@@ -93,14 +91,14 @@ For examples with full list of methods you can look at the accompanying test pro
 
 ## Interesting sample with large files and pipes
 
-Well interesting sample with large files and detached signatures.
+Well, interesting sample with large files and detached signatures.
 
-You see with JSON Web Signatures you basically (on several places) have to:
+You see, with JSON Web Signatures and jAdES you basically (on several places) have to:
 
-1. Base64Url encode the hash
-2. Calculate HASH
+1. Base64Url encode the data
+2. Calculate HASH on Base64Url encoded data
 
-and if you have a large file (several gigabytes) it is not smart to do it in-memory :). So there shall be streams. You obviously can use your local disk, but even then on Step 1 you will duplicate the size of the file on disk and additionally you will perform the above calculation in sequence.
+and if you have a large file (several gigabytes) it is not smart to do it in-memory :). So, there shall be streams. You obviously can use your local disk, but even then on Step 1 you will duplicate the size of the file on disk and additionally you will perform the above calculation in sequence.
 
 Well, with .NET there is another option - **System.IO.Pipes**. Check it out:
 
