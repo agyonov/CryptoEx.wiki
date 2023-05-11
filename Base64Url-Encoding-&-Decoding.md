@@ -84,6 +84,7 @@ Basic usage in general case is quite straightforward (An exempt from one of the 
 // Encode
 string result = Base64UrlEncoder.Encode(data);
 
+// Decode
 byte[] data = Base64UrlEncoder.Decode(base64urlEncoded);
 ```
 
