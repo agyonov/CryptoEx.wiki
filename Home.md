@@ -10,6 +10,6 @@ Use-cases and applicable cryptographic schemes are vast field, constantly changi
 
 ## Topics
 
-In the current Wiki there are several pages. Each one of these pages covers one or the other topics that are somehow related to the problems space - digitally signing XML and JSON data using .NET / C#.
+In the current Wiki there are several pages. Each one of these pages covers one or the other topic that is somehow related to the problems space - digitally signing XML and JSON data using .NET / C#.
 
 Please, refer to the list of the topics on the right.
