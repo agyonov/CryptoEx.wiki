@@ -1,3 +1,3 @@
-[Home](./Home.md)
+[Home](https://github.com/agyonov/CryptoEx/wiki)
 
-[Base64Url Encode and Decode](./Base64Url-Encoding-%26-Decoding.md)
+[Base64Url Encode and Decode](https://github.com/agyonov/CryptoEx/wiki/Base64Url-Encoding-&-Decoding)
