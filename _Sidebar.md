@@ -3,3 +3,5 @@
 [Base64Url Encode and Decode](https://github.com/agyonov/CryptoEx/wiki/Base64Url-Encoding-&-Decoding)
 
 [ECDSA XML Signatures in .NET](https://github.com/agyonov/CryptoEx/wiki/ECDSA-XML-Signatures-in-.NET)
+
+[XML signing-of additional and external reference data](https://github.com/agyonov/CryptoEx/wiki/XML-signing-of additional-&-external-reference-data)
