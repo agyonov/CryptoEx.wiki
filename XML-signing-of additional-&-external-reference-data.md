@@ -123,7 +123,7 @@ These are collected in a XML element called *<xades:SignedProperties>* that has 
 
 The first *<ds:Reference>* element has attribute **URI=""** and references the original, source XML content.
 
-In the provided example the **GetIdElement** method is used to find the element with attribute **Id="id-xades-signed-properties"** in the *<xades:QualifyingProperties>* element and to return it to the base *System.Security.Cryptography.Xml*, for further calculations / signing.
+In the provided example the **GetIdElement** method is used to find the element with attribute **Id="id-xades-signed-properties"** in the *<xades:QualifyingProperties>* element and to return it to the base *System.Security.Cryptography.Xml* library, for further calculations / signing.
 
 **NB**. Please, have a look at the code of the whole class **ETSISignedXml** to see how the whole thing is implemented. And also have a look at the **SignedXmlExt** class to see how it is used and how you can also utile it :).
 
