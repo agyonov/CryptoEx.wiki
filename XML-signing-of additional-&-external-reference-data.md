@@ -66,7 +66,7 @@ This method receives an **Id** value and returns an XML element that corresponds
 
 As and example usage of the above scheme can be found in the current library when signing XMLs according to the European union's **XML Advanced Electronic Signatures - xAdES** standard. Specification of the standard can be found at [XML Advanced Electronic Signatures (XAdES)](https://www.w3.org/TR/XAdES/)
 
- Namely the class **ETSISignedXml** it uses the **SignedXmlExt** class to sign the XML document. 
+ Namely the class **ETSISignedXml**. It uses the **SignedXmlExt** class to sign the XML document. 
  
  It also provides the method / delegate, when creating instance of the **SignedXmlExt** class. Here is the code:
 
@@ -119,9 +119,13 @@ As and example usage of the above scheme can be found in the current library whe
 
 The whole thing is that according to the specification you have an **external** (to the source XML) element - *<xades:QualifyingProperties>* that must hold some additional data (XML properties) that must be signed as well!
 
- These are collected in a XML element called *<xades:SignedProperties>* that has an attribute **Id="id-xades-signed-properties"** that must be referenced in the second *<ds:Reference>* element, with attribute**URI="#id-xades-signed-properties"**.
+These are collected in a XML element called *<xades:SignedProperties>* that has an attribute **Id="id-xades-signed-properties"** that must be referenced in the second *<ds:Reference>* element, with attribute**URI="#id-xades-signed-properties"**.
 
 The first *<ds:Reference>* element has attribute **URI=""** and references the original, source XML content.
+
+In the provided example the **GetIdElement** method is used to find the element with attribute **Id="id-xades-signed-properties"** in the *<xades:QualifyingProperties>* element and to return it to the base *System.Security.Cryptography.Xml*, for further calculations / signing.
+
+**NB**. Please, have a look at the code of the whole class **ETSISignedXml** to see how the whole thing is implemented. And also have a look at the **SignedXmlExt** class to see how it is used and how you can also utile it :).
 
 Here is the resulting signed XML document:
 ```XML
