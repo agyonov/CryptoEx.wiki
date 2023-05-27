@@ -184,6 +184,10 @@ for (int loop = 0; loop < signedXml.SignedInfo.References.Count; loop++) {
    
    The thing is that when you call *signedXml.LoadXml(sigantureNode)* it parses XML and stores internally all the digest values from all the references! And when you call *signedXml.CheckSignature(rsa)* it verifies the signature with the digest values it has stored internally. So even if you remove the reference for the attachement, the digest value, from this reference, is still in there (in the **SignedXml**) and the signature is verified with it.
 
-   It does verify at this point also, whether the digest value is correct for the attachement / Reference. But as it is mentioned in p.4 you have to check the digest value on your own, to be successful, because there is no way to provide the source file to the reference for the standard library digest calculation to be successful.
+   It does try to verify at this point also, whether the digest value is correct for the attachement / Reference. But as it is mentioned in p.4 you have to check the digest value on your own, to be successful, because there is no way to provide the source file to the reference for the standard library digest calculation to be successful.
+   
+   **Luckily the standard library does not check the digest value for the attachement / Reference, if you remove it from the signature, but still it is able to check the signature, because it has previously read and stored the calculated digest. So you can remove the holding reference, check the digest value on your own and then verify the signature with the standard library.**
+
+   *I wish to know the name of a person or team that have decided and implemented the standard library in these ingenious way :))))))*
 
 More or less that is it. Have a look for full code on the **VerifyDetached** method in the **ETSISignedXml** class.
