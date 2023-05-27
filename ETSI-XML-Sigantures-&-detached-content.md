@@ -98,11 +98,13 @@ Basically you:
 4. Create an instance of the **ETSISignedXml** class, with the signing key and hash algorithm you wish
 5. Sign the source XML document with the detached content
 6. Append the signature to the source XML document
-7. OPTIONAL: Verify the signature
+7. OPTIONAL: Verify the signature. The method returns true / false, based only on cryptographic verification of the digest and the digital signature. 
+   
+   BUT, the method also returns a **ETSIContextInfo** object, that contains additional information about the signature and the signing certificate. You can use it to further check if the signing certificate is valid, if the signing time is in the validity period, etc...
    
 In the test class **TestETSIXml** there are several test methods that show how to use the class for different scenarios - Only embedded content, only detached content, ECDSA. You can use them as a reference.
 
-**NB.** Again. it is important to note the library methods produce and verify ETSI compliant XML signatures. They, I believe, fullfil the basic and most common usage cases. If you need something more specific - use these as a reference and write your own implementation or extend the class and override the methods you need to change.
+**NB.** Again, it is important to note the library methods produce and verify ETSI compliant XML signatures. They, I believe, fullfil the basic and most common usage cases. If you need something more specific - use these as a reference and write your own implementation or extend the class and override the methods you need to change.
 
 Tested & verified with [DSS Demonstration WebApp](https://ec.europa.eu/digital-building-blocks/DSS/webapp-demo/home). 
 
