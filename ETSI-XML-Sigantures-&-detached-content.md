@@ -117,4 +117,67 @@ In the implementation of the **ETSISignedXml** class there are several things th
 3. Usage of ECDSA keys. Please refer to topic in this wiki [ECDSA XML Signatures in .NET](https://github.com/agyonov/CryptoEx/wiki/ECDSA-XML-Signatures-in-.NET).
 
 ### Reference class to add external content to the file
+One more point, where documentation is not very clear is the usage of the **Reference** class to add external content to the file. There also lack examples, especially for the verification of the signature.
 
+These features are implemented in the **ETSISignedXml** class and here is short how they are implemented, for clearance and reference for your potential own implementation.
+
+For signing it is rather simple:
+
+```csharp
+// Create a reference to be able to sign hash of the attachement.
+Reference reference = new(attachement);
+reference.Id = IdReferenceSignature;
+signedXml.AddReference(reference);
+```
+Just create a new **Reference** object, with usage of the constructor that accepts the external content and add it to the **SignedXml** object.
+
+Have a look for full code on the **SignDetached** method in the **ETSISignedXml** class.
+
+For verification it is a bit more complicated. Some pseudo code:
+
+```csharp
+// Create a SignedXml object & provide GetIdElement method
+SignedXmlExt signedXml = new SignedXmlExt(payload);
+
+// Load the signature node
+XmlNodeList nodeList = payload.GetElementsByTagName("Signature");
+XmlElement? sigantureNode = nodeList[0] as XmlElement;
+if (sigantureNode == null) {
+    return false;
+}
+
+// Load the signature
+signedXml.LoadXml(sigantureNode);
+
+// cycle
+for (int loop = 0; loop < signedXml.SignedInfo.References.Count; loop++) {
+    // Get the reference
+    Reference? r = signedXml.SignedInfo.References[loop] as Reference;
+
+    // Find the reference for the attachement
+    if (r != null && (r.Uri == null || r.TransformChain.Count < 1)) {
+        // Remove the reference
+        signedXml.SignedInfo.References.Remove(r);
+
+        // Check hash
+        if (!CheckDigest(attachement, r)) {
+            return false;
+        }
+    }
+}
+
+// Verify the signature
+ return signedXml.CheckSignature(rsa);
+```
+
+1. Create a **SignedXml** object, with the XML payload as per standard documentation
+2. Get the signature node from the XML payload
+3. Load the signature into the **SignedXml** object
+4. Cycle through the references in the signature
+    1. If the reference is for the attachement - remove it from the signature!
+        
+       It is weird, but if you do not remove the reference, the verification, with the standard library will fail! That is because the standard library does not have method to give to it the source, external detached file. So it tries to verify the digest of the attachement, but as it has only the digest and not the file itself - it fails.
+    2. Check the digest of the attachement on your own!
+5. Verify the rest of the signature with the standard library   
+
+More or less that is it. Have a look for full code on the **VerifyDetached** method in the **ETSISignedXml** class.
