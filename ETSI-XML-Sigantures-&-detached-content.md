@@ -117,11 +117,11 @@ In the implementation of the **ETSISignedXml** class there are several things th
 3. Usage of ECDSA keys. Please refer to topic in this wiki [ECDSA XML Signatures in .NET](https://github.com/agyonov/CryptoEx/wiki/ECDSA-XML-Signatures-in-.NET).
 
 ### Reference class to add external content to the file
-One more point, where documentation is not very clear is the usage of the **Reference** class to add external content to the file. There also lack examples, especially for the verification of the signature.
+One more point, where documentation is not very clear is the usage of the **Reference** class to add external content, external file to the signature. There also lack examples, especially for the verification of the signature.
 
-These features are implemented in the **ETSISignedXml** class and here is short how they are implemented, for clearance and reference for your potential own implementation.
+These features are implemented in the **ETSISignedXml** class and here in short is described how they are implemented, for clearance and reference for your potential own implementation.
 
-For signing it is rather simple:
+#### For signing it is rather simple:
 
 ```csharp
 // Create a reference to be able to sign hash of the attachement.
@@ -133,10 +133,10 @@ Just create a new **Reference** object, with usage of the constructor that accep
 
 Have a look for full code on the **SignDetached** method in the **ETSISignedXml** class.
 
-For verification it is a bit more complicated. Some pseudo code:
+#### For verification it is a bit more complicated. Some pseudo code:
 
 ```csharp
-// Create a SignedXml object & provide GetIdElement method
+// Create a SignedXml object 
 SignedXmlExt signedXml = new SignedXmlExt(payload);
 
 // Load the signature node
@@ -178,6 +178,12 @@ for (int loop = 0; loop < signedXml.SignedInfo.References.Count; loop++) {
         
        It is weird, but if you do not remove the reference, the verification, with the standard library will fail! That is because the standard library does not have method to give to it the source, external detached file. So it tries to verify the digest of the attachement, but as it has only the digest and not the file itself - it fails.
     2. Check the digest of the attachement on your own!
-5. Verify the rest of the signature with the standard library   
+5. Verify the rest of the signature with the standard library
+
+   Again it is weird BUT - standard library DOES check the signature with the digest of the attachement, even if you remove the reference for it. It took me some hard time browsing through the source code of the standard library to find out this **Feature** :). 
+   
+   The thing is that when you call *signedXml.LoadXml(sigantureNode)* it parses XML and stores internally all the digest values from all the references! And when you call *signedXml.CheckSignature(rsa)* it verifies the signature with the digest values it has stored internally. So even if you remove the reference for the attachement, the digest value, from this reference, is still in there (in the **SignedXml**) and the signature is verified with it.
+
+   It does verify at this point also, whether the digest value is correct for the attachement / Reference. But as it is mentioned in p.4 you have to check the digest value on your own, to be successful, because there is no way to provide the source file to the reference for the standard library digest calculation to be successful.
 
 More or less that is it. Have a look for full code on the **VerifyDetached** method in the **ETSISignedXml** class.
