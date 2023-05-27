@@ -110,5 +110,11 @@ Tested & verified with [DSS Demonstration WebApp](https://ec.europa.eu/digital-b
 
 ## Some implementation details
 
+In the implementation of the **ETSISignedXml** class there are several things that are worth mentioning:
 
+1. Usage of **Reference** class to add external content to the file. And especially **it's usage on verification of the signature**.
+2. Usage of **Reference** class to add additional reference data to the signature. Please refer to topic in this wiki [XML signing of additional and external reference data](https://github.com/agyonov/CryptoEx/wiki/XML-signing-of-additional-&-external-reference-data). 
+3. Usage of ECDSA keys. Please refer to topic in this wiki [ECDSA XML Signatures in .NET](https://github.com/agyonov/CryptoEx/wiki/ECDSA-XML-Signatures-in-.NET).
+
+### Reference class to add external content to the file
 
