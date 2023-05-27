@@ -4,6 +4,6 @@
 
 [ECDSA XML Signatures in .NET](https://github.com/agyonov/CryptoEx/wiki/ECDSA-XML-Signatures-in-.NET)
 
-[XML signing-of additional and external reference data](https://github.com/agyonov/CryptoEx/wiki/XML-signing-of-additional-&-external-reference-data)
+[XML signing of additional and external reference data](https://github.com/agyonov/CryptoEx/wiki/XML-signing-of-additional-&-external-reference-data)
 
 [ETSI XML Sigantures and detached content](https://github.com/agyonov/CryptoEx/wiki/ETSI-XML-Sigantures-&-detached-content)
