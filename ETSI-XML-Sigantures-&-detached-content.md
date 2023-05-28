@@ -9,6 +9,7 @@ The class is **ready to use for basic and most common scenarios**. And in the cu
 However, it is not a **complete implementation** of the, whole ETSI standards with all of it's particularities!
 
 BUT, it is a good starting point for your own implementation, if you need some more specific or edge case. You can extend the class and override the methods that you need to change. Or you can write your own logic and use the class as a reference / example.
+
 ## ETSISignedXml class
 The class has 4 (four) public methods that are used to sign and verify XML documents. The methods are:
 
