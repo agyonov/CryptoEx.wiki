@@ -49,6 +49,15 @@ public virtual bool Verify(XmlDocument payload, out ETSIContextInfo cInfo);
 /// <param name="cert">returns the signing certificate</param>
 /// <returns>True signature is valid. False - no it is invalid</returns>
 public virtual bool VerifyDetached(Stream attachement, XmlDocument payload, out ETSIContextInfo cInfo);
+
+/// <summary>
+/// Add timestamping
+/// </summary>
+/// <param name="funcAsync">Async function that calls Timestamping server, with input data and returns 
+/// response from the server
+/// </param>
+/// <param name="signedDoc">The signed document</param>
+public virtual async Task AddTimestampAsync(Func<byte[], CancellationToken, Task<byte[]>> funcAsync, XmlDocument signedDoc, CancellationToken ct = default)
 ```
 In the test project you can find examples how to use the methods. The examples are in the **CryptoEx.Tests.TestETSIXml** file.
 

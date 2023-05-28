@@ -105,7 +105,7 @@ However, it is not a **complete implementation** of the, whole JWS standards wit
 
 BUT, it is a good starting point for your own implementation, if you need some more specific or edge case. You can extend the class and override the methods that you need to change. Or you can write your own logic and use the class as a reference / example.
 
-**NB** As an example of this approach and practical use-case, the current library implements the EU's advanced electronic signature, for JSON, - the (jAdES) standard. For more information, please see the latter topic in this Wiki.
+**NB** As an example of this approach and practical use-case, the current library implements the EU's advanced electronic signature, for JSON, - the (jAdES) standard. For more information, please see the latter topic in this Wiki - [ETSI JSON Signatures](https://github.com/agyonov/CryptoEx/wiki/ETSI-JSON-Signatures).
 
 #### JWSSigner class
 
@@ -279,4 +279,10 @@ if (rsaKey != null) {
 }
 ```
 
-**NB** For the full list of examples, please see the corresponding methods in class **CryptoEx.Tests.TestETSI**.
+##### Multiple signers
+
+One point that might not be obvious, at first glance, is that the class **JWSSigner** supports multiple signers, just as the **JWS specification** does.
+
+To add multiple signatures, you need to call the **SetNewSigningKey** and **Sign** methods multiple times, before calling the **Encode** method!
+
+**NB** For the full list of examples, please see the corresponding methods in class **CryptoEx.Tests.TestETSI** and check out the implementation code in the library itself for insights.

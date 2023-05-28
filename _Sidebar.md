@@ -9,3 +9,5 @@
 [ETSI XML Sigantures and detached content](https://github.com/agyonov/CryptoEx/wiki/ETSI-XML-Sigantures-&-detached-content)
 
 [JSON Web Signature JWS](https://github.com/agyonov/CryptoEx/wiki/JSON-Web-Signature-JWS)
+
+[ETSI JSON Signatures](https://github.com/agyonov/CryptoEx/wiki/ETSI-JSON-Signatures)
