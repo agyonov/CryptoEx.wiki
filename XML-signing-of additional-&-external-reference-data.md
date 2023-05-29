@@ -2,7 +2,7 @@ As per [XML Signature Syntax and Processing Version 1.1](https://www.w3.org/TR/x
 
 1. The whole XML document
 2. Some part of the XML document
-3. Or even an element that is not part of the original (source) XML document, but part of the *Signed XML* document
+3. Or even an element that is not part of the original (source) XML document, but part of the *Signed XML* document. For example a XML element inside the `Object` tag in the *Signed XML* document (inside the `Signature` element). Like the `QualifyingProperties` element in the [XML Advanced Electronic Signatures (XAdES)](https://www.w3.org/TR/XAdES/) standard.
 
 These are specified by using one or more **Reference** elements in the **SignedInfo** element of the XML Signature.
 
@@ -16,7 +16,7 @@ The .NET standard library (System.Security.Cryptography.Xml) has a corresponding
 
 The solution is to extend the **System.Security.Cryptography.Xml** and to implement program logic by your own. The logic has to receive an **Id** value (the value of the *Url* property of the *Reference* class) and to return an XML element that corresponds to the *Id* value. This XML element is then used to calculate the digest value of the *Reference* element.
 
-**NB** The returned XML element may be or may be not part of the original XML document - it may be part  of the *Signed XML* document.
+**NB** The returned XML element may be or may be not part of the original XML document - it may be part of the *Signed XML* document.
 
 In the current library there is class **SignedXmlExt** (extended version of the **System.Security.Cryptography.Xml.SignedXml** class) that has a method called **GetIdElement**. 
 
