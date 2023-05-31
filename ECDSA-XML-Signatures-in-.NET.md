@@ -36,9 +36,9 @@ The current project has a class `CryptoEx.XML.SignedXmlExt` that is direct desce
 
 This class extends the standard library and has two basic purposes:
 - To enable usage of ECDSA keys
-- To be used is signing external (for the original XML) `Reference` XML entries
+- To be used when signing external (for the original XML) `Reference` XML entries
 
-If you are only interested in the first option then just use the `SignedXmlExt` instead of standard `SignedXml` class in your code and that is all you need to do. All the standard examples out there in .NET documentation site for signing & verifying XMLs will work just fine and additionally - also with support for ECDSA keys / algorithms.
+If you are only interested in the first option then just use the `SignedXmlExt` instead of standard `SignedXml` class in your code and that is all you need to do. All the standard examples out there in .NET documentation site for signing & verifying XMLs will work just fine and additionally - with support for ECDSA keys / algorithms.
 
 For the additional, external `Reference` XML entries there is an other Wiki page here - you may look at it for details.
 
