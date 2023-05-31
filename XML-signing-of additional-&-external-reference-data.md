@@ -6,19 +6,19 @@ As per [XML Signature Syntax and Processing Version 1.1](https://www.w3.org/TR/x
 
 These are specified by using one or more **Reference** elements in the **SignedInfo** element of the XML Signature.
 
-The **Reference** element has an attribute called **URI**. This attribute specifies the URI of the data to be signed. The URI can be empty, in which case the signature is over the complete XML document. The URI can also be a URI-Reference, in which case the signature is over the resource identified by the URI-Reference.
+The **Reference** element has an attribute called **URI**. This attribute specifies the **ID** of the data (other XML Element(s) by itself) to be signed. The URI can be empty, in which case the signature is over the complete XML document. The URI can also be a URI-Reference, in which case the signature is over the resource (the other XML element(s)) identified by the URI-Reference.
 
 ## The issue with .NET's System.Security.Cryptography.Xml
 
-The .NET standard library (System.Security.Cryptography.Xml) has a corresponding class called **Reference**. This class has a property called **Uri**. This property is of type **string**. This means that the URI can be empty or a URI-Reference. However, the .NET standard library (and more importantly it's documentation) does not have any proper information and examples that describe how to achieve the later 2 (two) options. It has examples for the first option - how to sign the whole original XML document, but not for the later 2 (two) options.
+The .NET standard library (System.Security.Cryptography.Xml) has a corresponding class called **Reference**. This class has a property called **Uri**. This property is of type **string**, so the **Uri** property can be empty or a URI-Reference. However, the .NET standard library's documentation does not have any proper information and examples that describe how to achieve the later 2 (two) options. It has examples for the first option - how to sign the whole original XML document, but not for the later 2 (two) options.
 
 ## The solution
 
-The solution is to extend the **System.Security.Cryptography.Xml** and to implement program logic by your own. The logic has to receive an **Id** value (the value of the *Url* property of the *Reference* class) and to return an XML element that corresponds to the *Id* value. This XML element is then used to calculate the digest value of the *Reference* element.
+The solution is to extend the **System.Security.Cryptography.Xml** and to implement program logic by your own. The logic has to receive an **Id** value (the value of the **Uri** property of the *Reference* class) and to return a XML element that corresponds to that *Id* value. This XML element is then used to calculate the digest value of the *Reference* element.
 
 **NB** The returned XML element may be or may be not part of the original XML document - it may be part of the *Signed XML* document.
 
-In the current library there is class **SignedXmlExt** (extended version of the **System.Security.Cryptography.Xml.SignedXml** class) that has a method called **GetIdElement**. 
+In the current library there is class **SignedXmlExt** (extended version of the **System.Security.Cryptography.Xml.SignedXml** class) that has a method overload  **GetIdElement**. 
 
 ```csharp
 
@@ -60,11 +60,11 @@ In the current library there is class **SignedXmlExt** (extended version of the 
     }
 ```
 
-This method receives an **Id** value and returns an XML element that corresponds to the *Uri* value. Besides that, the class *SignedXmlExt* has a public delegate **GetIdElementDelegate** that does the actual work and is an *extension point* that may be used by you to accomplish your tasks.
+This method receives  **Id** value, which corresponds to the **Uri** value of the *Reference* and returns an XML element. Besides that, the class *SignedXmlExt* has a public delegate **GetIdElementDelegate** that does the actual work and is the **extension point** that must be used by you to accomplish your tasks.
 
 ## Example usage
 
-As and example usage of the above scheme can be found in the current library when signing XMLs according to the European union's **XML Advanced Electronic Signatures - xAdES** standard. Specification of the standard can be found at [XML Advanced Electronic Signatures (XAdES)](https://www.w3.org/TR/XAdES/)
+As and example - usage of the above scheme can be found in the current library when signing XMLs according to the European union's **XML Advanced Electronic Signatures - xAdES** standard. Specification of the standard can be found at [XML Advanced Electronic Signatures (XAdES)](https://www.w3.org/TR/XAdES/)
 
  Namely the class **ETSISignedXml**. It uses the **SignedXmlExt** class to sign the XML document. 
  
@@ -117,11 +117,11 @@ As and example usage of the above scheme can be found in the current library whe
     }
  ```
 
-The whole thing is that according to the specification you have an **external** (to the source XML) element - *<xades:QualifyingProperties>* that must hold some additional data (XML properties) that must be signed as well!
+The whole thing is that, according to the specification, you have an **external** (to the source XML) element - *<xades:QualifyingProperties>* that must hold some additional data (XML properties), which properties, must also be signed!
 
-These are collected in a XML element called *<xades:SignedProperties>* that has an attribute **Id="id-xades-signed-properties"** that must be referenced in the second *<ds:Reference>* element, with attribute**URI="#id-xades-signed-properties"**.
+These are collected in a XML element called *<xades:SignedProperties>* that has an attribute **Id="id-xades-signed-properties"** that must be referenced in the second *<Reference>* element, with attribute **URI="#id-xades-signed-properties"**.
 
-The first *<ds:Reference>* element has attribute **URI=""** and references the original, source XML content.
+The first *<Reference>* element has attribute **URI=""** and references the original, source XML content.
 
 In the provided example the **GetIdElement** method is used to find the element with attribute **Id="id-xades-signed-properties"** in the *<xades:QualifyingProperties>* element and to return it to the base *System.Security.Cryptography.Xml* library, for further calculations / signing.
 
