@@ -188,7 +188,7 @@ So, you:
 4. Cycle through the references in the signature
     1. If the reference is for the attachement - remove it from the signature!
         
-       It is **weird**, but if you do not remove the reference, the verification, with the standard library will fail! That is because the standard library does not have method to provide it withe the source, external detached file, when verifying the signature. So it tries to verify the digest of the attachement, but as it has only the digest and not the file itself - it fails, it can not calculate a hash of an unknown file.
+       It is **weird**, but if you do not remove the reference, the verification, with the standard library will fail! That is because the standard library does not have method to provide it with the source, external detached file, when verifying the signature. So it tries to verify the digest of the attachement, but as it has only the digest and not the file itself - it fails, it can not calculate a hash of an unknown file.
     2. Check the digest of the attachement on your own! You must have / know the source file for the attachement.
 5. Verify the rest of the signature with the standard library
 
@@ -196,7 +196,7 @@ So, you:
    
    The thing is that when you call *signedXml.LoadXml(sigantureNode)* it parses XML signature and stores internally all the digest values from all the references! And when you call *signedXml.CheckSignature(rsa)* it verifies the signature with the digest values it has stored internally. So even if you remove the reference for the attachement, the digest value, from this reference, is still in there (in the **SignedXml**) and the signature is verified with it.
 
-   Also, the standard library, does try to verify whether the digest value is correct for each Reference in the Signature. But as it is mentioned in p.4 you have to check the digest value of the external file *Reference* on your own, to be successful, because there is no way to provide the source file for this *Reference* for the standard library.
+   Also, the standard library, does try to verify whether the digest value is correct for each Reference in the Signature. But as it is mentioned in p.4 you have to check the digest value of the external file *Reference* on your own, to be successful, because there is no way to provide the source file for this *Reference* to the standard library.
    
    **Luckily the standard library does not check the digest value for the attachement / Reference, if you remove it from the **SignedXml** object, but still it is able to check the signature, because it has previously read and stored the calculated digest. So you can remove the holding reference object, check the digest value on your own and then verify the signature with the standard library.**
 
