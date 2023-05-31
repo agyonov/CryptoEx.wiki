@@ -99,13 +99,13 @@ To use these you can follow steps like these:
 
 The current library does implement a class - **JWSSigner** that allows you to sign and verify JSON documents according to the JWS standards.
 
-The class is **ready to use for the most common scenarios**. And in the current Wiki topic it is shown how to use it. 
+The class is **ready for use for the most common scenarios**. And in the current Wiki topic it is shown how to use it. 
 
-However, it is not a **complete implementation** of the, whole JWS standards with all of it's possible extensions!
+However, it is not a **complete implementation** of the whole JWS standard with all of it's possible extensions!
 
 BUT, it is a good starting point for your own implementation, if you need some more specific or edge case. You can extend the class and override the methods that you need to change. Or you can write your own logic and use the class as a reference / example.
 
-**NB** As an example of this approach and practical use-case, the current library implements the EU's advanced electronic signature, for JSON, - the (jAdES) standard. For more information, please see the latter topic in this Wiki - [ETSI JSON Signatures](https://github.com/agyonov/CryptoEx/wiki/ETSI-JSON-Signatures).
+**NB** As an example of this approach and practical use-case, the current library implements the EU's advanced electronic signature for JSON, - the (jAdES) standard. For more information, please see the latter topic in this Wiki - [ETSI JSON Signatures](https://github.com/agyonov/CryptoEx/wiki/ETSI-JSON-Signatures).
 
 #### JWSSigner class
 

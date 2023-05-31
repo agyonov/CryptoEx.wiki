@@ -140,7 +140,7 @@ public class ETSISigner : JWSSigner
 
 As you may see it extends the base class **CryptoEx.JWS.JWSSigner**, the same way as **jAdES** standard extends the **JWS** standard.
 
-Basically you can use the class the class, using steps like these:
+Basically you can use the class, using steps like these:
 
 ```csharp
 // Try get certificate

@@ -4,7 +4,7 @@ The EU has adopted the [ETSI](https://www.etsi.org/) standards, which are also u
 
 The current library does implement a class - **ETSISignedXml** that allows you to sign and verify XML documents according to the ETSI standards.
 
-The class is **ready to use for basic and most common scenarios**. And in the current Wiki topic it is shown how to use it and some of the implementations inside it are explained. 
+The class is **ready for use for basic and most common scenarios**. And in the current Wiki topic it is shown how to use it and some of the implementations inside it are explained. 
 
 However, it is not a **complete implementation** of the whole ETSI standard with all of it's particularities!
 

@@ -6,7 +6,7 @@ As per [XML Signature Syntax and Processing Version 1.1](https://www.w3.org/TR/x
 
 These are specified by using one or more **Reference** elements in the **SignedInfo** element of the XML Signature.
 
-The **Reference** element has an attribute called **URI**. This attribute specifies the **ID** of the data (other XML Element(s) by itself) to be signed. The URI can be empty, in which case the signature is over the complete XML document. The URI can also be a URI-Reference, in which case the signature is over the resource (the other XML element(s)) identified by the URI-Reference.
+The **Reference** element has an attribute called **URI**. This attribute specifies the **ID** of the data (another XML Element by itself) to be signed. The URI can be empty, in which case the signature is over the complete XML document. The URI can also be a URI-Reference, in which case the signature is over the resource (the other XML element) identified by the URI-Reference.
 
 ## The issue with .NET's System.Security.Cryptography.Xml
 
