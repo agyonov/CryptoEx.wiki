@@ -119,9 +119,9 @@ As and example - usage of the above scheme can be found in the current library w
 
 The whole thing is that, according to the specification, you have an **external** (to the source XML) element - *<xades:QualifyingProperties>* that must hold some additional data (XML properties), which properties, must also be signed!
 
-These are collected in a XML element called *<xades:SignedProperties>* that has an attribute **Id="id-xades-signed-properties"** that must be referenced in the second *<Reference>* element, with attribute **URI="#id-xades-signed-properties"**.
+These are collected in a XML element called *<xades:SignedProperties>* that has an attribute **Id="id-xades-signed-properties"** that must be referenced in the second `<Reference>` element, with attribute **URI="#id-xades-signed-properties"**.
 
-The first *<Reference>* element has attribute **URI=""** and references the original, source XML content.
+The first `<Reference>` element has attribute **URI=""** and references the original, source XML content.
 
 In the provided example the **GetIdElement** method is used to find the element with attribute **Id="id-xades-signed-properties"** in the *<xades:QualifyingProperties>* element and to return it to the base *System.Security.Cryptography.Xml* library, for further calculations / signing.
 
