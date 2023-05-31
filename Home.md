@@ -6,10 +6,10 @@ As stated in the project's ***Readme***, the purpose is to provide you with addi
 
 You are free to use, copy and extend the code in the current library if it does not fully suits your use-case.
 
-Use-cases and applicable cryptographic schemes are vast field, constantly changing one, so be welcome to modify the code for your purposes and not expect that the original code in the current repository will always match your purposes on 100% :).
+Use-cases and applicable cryptographic schemes are vast field, constantly changing one, so be welcome to modify the code for your purposes and do not expect that the original code in the current repository will always match your purposes on 100% :).
 
 ## Topics
 
-In the current Wiki there are several pages. Each one of these pages covers one or the other topic that is somehow related to the problems space - digitally signing XML and JSON data using .NET / C#.
+In the current Wiki there are several pages. Each one of these pages covers one or the other topic that is somehow related to the problem's space - digitally signing XML and JSON data using .NET / C#.
 
 Please, refer to the list of the topics on the right.

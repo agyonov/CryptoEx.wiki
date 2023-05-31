@@ -14,7 +14,7 @@ It provides basically 2 (two) methods:
 - Encode
 - Decode
 
-Also it provides `async` version of the above methods and some helpful overloads. The implementation is intended to be as performance optimized as author's abilities to optimize it :).
+Also, it provides `async` version of the above methods and some helpful overloads. The implementation is intended to be as performance optimized as author's abilities to optimize it :).
 
 **Especially important** is to use 'async' version when encoding / decoding large external files, for signing / verifying in detached mode, using piped streams! Check one of the examples below. 
 
@@ -99,11 +99,11 @@ You see, with JSON Web Signatures and jAdES you basically (on several places) ha
 1. Base64Url encode the data
 2. Calculate HASH on Base64Url encoded data
 
-and if you have a large file (several gigabytes) it is not smart to do it in-memory :). So, there shall be streams. You obviously can use your local disk, but even then on Step 1 you will duplicate the size of the file on disk and additionally you will perform the above calculation in sequence.
+and if you have a large file (several gigabytes or even just dozens megabytes) it is not smart to do it in-memory :). So, there shall be streams. You obviously can use your local disk, but then on Step 1 you will duplicate the size of the file on disk and additionally you will perform the above calculation in sequence.
 
 Well, with .NET there is another option - **System.IO.Pipes**. Check it out:
 
-```cs
+```csharp
 // Hash attachemnt
 using (HashAlgorithm hAlg = SHA512.Create())
 using (AnonymousPipeServerStream apss = new(PipeDirection.In))
@@ -123,7 +123,7 @@ using (AnonymousPipeClientStream apcs = new(PipeDirection.Out, apss.GetClientHan
 ```
 
 Nice :). 
-1. No duplication of data, no copy of the whole file into the memory. Read portions of the big file in modes memory buffers.
-2. No sequential processing. You basically Base64Url encode and calc HASH in parallel.
+1. No duplication of data, no copy of the whole file into the memory. Read portions of the big file in modest memory buffers.
+2. No sequential processing. You basically Base64Url encode and calculate HASH in parallel.
 
 But you do need this additional `async` overloads in *Base64Url* helper class! 
