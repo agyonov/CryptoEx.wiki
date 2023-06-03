@@ -278,6 +278,17 @@ if (rsaKey != null) {
     signer.Verify<JWSHeader>(new AsymmetricAlgorithm[] { pubCert.GetRSAPublicKey()! }, null);
 }
 ```
+Basically you:
+
+1. Get the signing key and/or certificate (from somewhere)
+2. Create the **JWSSigner** instance
+3. Optionally - attach the certificate to the JWS
+4. Sign the payload
+5. Encode the JWS
+6. For VERIFICATION
+   1. Decode the JWS
+   2. Optionally - get the certificate used to sign it
+   3. Verify the JWS
 
 ##### Multiple signers
 

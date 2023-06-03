@@ -163,7 +163,15 @@ if (ecKey != null) {
     bool result = signer.Verify(jSign, out byte[] _, out ETSIContextInfo _);
 }
 ```
+Basically you:
 
+1. Get the signing key and/or certificate (from somewhere)
+2. Create the **ETSISigner** instance
+3. Attach the certificate to the JWS
+4. Sign the payload
+5. Encode the JWS
+6. Optionally - Verify the JWS
+   
 **NB** Please, refer to the test methods in the class **CryptoEx.Tests.TestETSI** for more examples and check out the implementation code in the library itself for insights.
 
 ### Some notes on Async methods

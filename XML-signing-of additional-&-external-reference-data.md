@@ -63,6 +63,8 @@ In the current library there is class **SignedXmlExt** (extended version of the 
 This method receives  **Id** value, which corresponds to the **Uri** value of the *Reference* and returns an XML element. Besides that, the class *SignedXmlExt* has a public delegate **GetIdElementDelegate** that does the actual work and is the **extension point** that must be used by you to accomplish your tasks.
 
 > The base .NET library is able to find *<Object>* elements that have an attribute **Id**, which in turn is referenced by the attribute **URI** of a `<Reference>` element. BUT the base .NET library in UNABLE to find child XML elements of any given `<Object>` element if such child element has an `Id` attribute, referenced by the `URI` attribute of some `Reference` object / element. That is a gap in some cases, for example in regards to the ETSI / XAdES specification!
+>
+> You may look at the code of the **ETSISignedXml** class, method `SignEnveloping` in the current library, to see how it is achieved when referencing the source XML placed as a content of a `<Object>` element.
 
 ## Example usage
 
