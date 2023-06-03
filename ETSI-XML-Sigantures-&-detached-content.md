@@ -22,6 +22,14 @@ The class has 5 (five) public methods that are used to sign and verify XML docum
 /// <returns>The Xml Signature element</returns>
 public virtual XmlElement Sign(XmlDocument payload, X509Certificate2 cert);
 
+ /// <summary>
+/// Digitally sign the xml document as enveloping
+/// </summary>
+/// <param name="payload">The payload - original XML file</param>
+/// <param name="cert">The certificate. ONLY Public part is used! The PrivateKey is proided in constructor!</param>
+/// <returns>The Xml Signature element</returns>
+public virtual XmlElement SignEnveloping(XmlDocument payload, X509Certificate2 cert);
+
 /// <summary>
 /// Digitally sign the attachement as XML signature.
 ///     If no payload is provided, the signature is detached.
@@ -32,7 +40,6 @@ public virtual XmlElement Sign(XmlDocument payload, X509Certificate2 cert);
 /// <param name="payload">OPTIONAL payload - XML file</param>
 /// <returns>The Xml Signature element</returns>
 public virtual XmlElement SignDetached(Stream attachement, X509Certificate2 cert, XmlDocument? payload = null);
-
 
 /// <summary>
 /// Verify the signature of an enveloped XML document

@@ -62,6 +62,8 @@ In the current library there is class **SignedXmlExt** (extended version of the 
 
 This method receives  **Id** value, which corresponds to the **Uri** value of the *Reference* and returns an XML element. Besides that, the class *SignedXmlExt* has a public delegate **GetIdElementDelegate** that does the actual work and is the **extension point** that must be used by you to accomplish your tasks.
 
+    The base .NET library is able to find *<Object>* elements that have an attribute **Id**, which in turn is referenced by the attribute **URI** of a `<Reference>` element. BUT the base .NET library in UNABLE to find child XML elements of any given `<Object>` element if such child element has an `Id` attribute, referenced by the `URI` attribute of some `Reference` object / element. That is a gap in some cases, for example in regards to the ETSI / XAdES specification!
+
 ## Example usage
 
 As and example - usage of the above scheme can be found in the current library when signing XMLs according to the European union's **XML Advanced Electronic Signatures - xAdES** standard. Specification of the standard can be found at [XML Advanced Electronic Signatures (XAdES)](https://www.w3.org/TR/XAdES/)
@@ -117,7 +119,7 @@ As and example - usage of the above scheme can be found in the current library w
     }
  ```
 
-The whole thing is that, according to the specification, you have an **external** (to the source XML) element - *<xades:QualifyingProperties>* that must hold some additional data (XML properties), which properties, must also be signed!
+The whole thing is that, according to the specification, you have an **external** (to the source XML) element - *<xades:QualifyingProperties>* that must hold some additional data (XML properties), which properties, must also be signed! The element *<xades:QualifyingProperties>* must be placed into an *<Object>* element, which is part of the *<Signature>* element. 
 
 These are collected in a XML element called *<xades:SignedProperties>* that has an attribute **Id="id-xades-signed-properties"** that must be referenced in the second `<Reference>` element, with attribute **URI="#id-xades-signed-properties"**.
 
