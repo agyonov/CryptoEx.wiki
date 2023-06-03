@@ -11,7 +11,7 @@ However, it is not a **complete implementation** of the whole ETSI standard with
 BUT, it is a good starting point for your own implementation, if you need some more specific or edge case. You can extend the class and override the methods that you need to change. Or you can write your own logic and use the class as a reference / example.
 
 ## ETSISignedXml class
-The class has 5 (five) public methods that are used to sign and verify XML documents. The methods are:
+The class has few public methods that are used to sign and verify XML documents. The methods are:
 
 ```csharp
  /// <summary>
