@@ -203,6 +203,6 @@ Major steps are the same as Elliptic-Curve Digital Signature Algorithm. The diff
     2. Read the public key from PEM, JWK, X509 Certificate or other source
     3. Verify the message - using the signature and original message
 
-### Next - JWS, JWK jAdES
+### Next - JWS, JWK and jAdES
 
 In the current project `CryptoEx.Ed` I have also extended the logic from the core library `CryptoEx`, related to JSON signatures, to support EdDSA. So if you are interested in these topics, please, refer to the next Wiki page.
