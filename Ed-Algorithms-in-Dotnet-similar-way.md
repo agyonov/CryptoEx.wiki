@@ -5,7 +5,7 @@ The goal is to implement the algorithms for Ed25519, Ed448, X25519 and X488 in a
   - OpenSSL for Linux
   - on Mac OS I am not sure what is used lately...
 
-> As a side note OpenSSL does support Ed algorithms, but this support have not yet been ported to .NET.
+> As a side note - OpenSSL does support Ed algorithms, but this support have not yet been ported to .NET.
 
 There are also other libraries that provide support for Ed algorithms in .NET, such as:
   - BouncyCastle
@@ -15,7 +15,7 @@ There are also other libraries that provide support for Ed algorithms in .NET, s
 
  I must say that the core implementation of the algorithms is not mine. I have used the implementation from **Bouncy Castle**. I have just added some *facade* classes to adjust the API surface to be more *.NET way* similar. I have also added some tests to verify the implementation and to be used as an examples.
 
- Also, I have extended the the **JWS** and **jAdES** classes from the `CryptoEx` library to support the Ed algorithms. You can read another Wiki page about this - TODO.
+ Also, I have extended the the **JWS** and **jAdES** classes from the `CryptoEx` library to support the Ed algorithms. You can read another Wiki page about this - [EdDSA for JWS and jAdES](https://github.com/agyonov/CryptoEx/wiki/EdDSA-for-JWS-&-jAdES).
 
  ### Some class diagrams
 
@@ -33,14 +33,14 @@ classDiagram
     }
     class EDAlgorithm {
         <<Abstract>>
-        This is base class for Ed algorithms
+        This is base class for Ed algorithms (new, facade)
     }
     
     class EdDH {
-        This is class for X25519 and X448 key exchange
+        This is class for X25519 and X448 key exchange (new, facade)
     }
     class EdDsa {
-        This is class for Ed25519 and Ed448 digital signatures
+        This is class for Ed25519 and Ed448 digital signatures (new, facade)
     }
     AsymmetricAlgorithm <|-- EDAlgorithm
     EDAlgorithm <|-- EdDH
@@ -61,14 +61,14 @@ classDiagram
     }
     class ECAlgorithm {
         <<Abstract>>
-        This is base class for ECC algorithms
+        This is base class for ECC algorithms (standard .NET)
     }
     
     class ECDiffieHellman {
-        This is class for Elliptic Curve Diffie-Hellman key exchange
+        This is class for Elliptic Curve Diffie-Hellman key exchange (standard .NET)
     }
     class ECDsa {
-        This is class for Elliptic Curve Digital Signature Algorithm
+        This is class for Elliptic Curve Digital Signature Algorithm (standard .NET)
     }
     AsymmetricAlgorithm <|-- ECAlgorithm
     ECAlgorithm <|-- ECDiffieHellman
