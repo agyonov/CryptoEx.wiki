@@ -33,14 +33,14 @@ classDiagram
     }
     class EDAlgorithm {
         <<Abstract>>
-        This is base class for Ed algorithms (new, facade)
+        This is base class for Ed algorithms [new, facade]
     }
     
     class EdDH {
-        This is class for X25519 and X448 key exchange (new, facade)
+        This is class for X25519 and X448 key exchange [new, facade]
     }
     class EdDsa {
-        This is class for Ed25519 and Ed448 digital signatures (new, facade)
+        This is class for Ed25519 and Ed448 digital signatures [new, facade]
     }
     AsymmetricAlgorithm <|-- EDAlgorithm
     EDAlgorithm <|-- EdDH
@@ -51,7 +51,7 @@ They closely resemble the classes in .NET for Elliptic-Curves:
 
 ```mermaid
 ---
-title: Classes for EdCC Algorithms in .NET
+title: Classes for ECC Algorithms in .NET
 ---
 classDiagram
     direction TD
@@ -65,10 +65,10 @@ classDiagram
     }
     
     class ECDiffieHellman {
-        This is class for Elliptic Curve Diffie-Hellman key exchange (standard .NET)
+        This is class for Elliptic Curve Diffie-Hellman key exchange [standard .NET]
     }
     class ECDsa {
-        This is class for Elliptic Curve Digital Signature Algorithm (standard .NET)
+        This is class for Elliptic Curve Digital Signature Algorithm [standard .NET]
     }
     AsymmetricAlgorithm <|-- ECAlgorithm
     ECAlgorithm <|-- ECDiffieHellman
@@ -145,10 +145,64 @@ AesGcm aesAlice = new(aliceKey[..32]);
 aesAlice.Decrypt(aliceKey[32..], cypher, tag, decryptResult);
 ```
 
-Basically major steps are the same as Elliptic-Curve Diffie-Hellman key exchange. The difference is that the EdDH class is used instead of ECDiffieHellman. You have:
+Major steps are the same as Elliptic-Curve Diffie-Hellman key exchange. The difference is that the EdDH class is used instead of ECDiffieHellman. You have:
 1. Alice creates her key pair and sends her public key to Bob
 2. Bob creates his key pair 
 3. Bob generates the symmetric key using Alice's public key and his private key
 4. Bob encrypts the message using the symmetric key and sends the cypher, tag and his public key to Alice
 5. Alice generates the symmetric key using Bob's public key and her private key - it is the same symmetric key as Bob's
 6. Alice decrypts the message using the symmetric key
+
+#### Digital signatures
+
+As HOW-TO for digital, please, refer to the source code of the test project. The test methods may be found in class `CryptoEx.Tests.TestEdDsa`. Basically it may be something like: 
+
+```csharp
+// Some test message
+    public const string testMessage = "This is a test";
+
+// =============== Signing =================
+// Create EdDsa
+EdDsa edDsa = EdDsa.Create();
+
+// Read private key from PEM
+using (FileStream fs = File.Open(@"source\cert.pem", FileMode.Open, FileAccess.Read, FileShare.Read))
+using (StreamReader sr = new(fs)) {
+    // Import
+    edDsa.ImportFromEncryptedPem(sr.ReadToEnd(), "pass.123");
+} 
+
+// or read private key from other sources - JWK, PFX
+
+// Sign
+byte[] signature = edDsa.Sign(System.Text.Encoding.UTF8.GetBytes(testMessage));
+
+// =============== Verifying =================
+// Create EdDsa
+EdDsa edDsa = EdDsa.Create();
+
+// Read public key from PEM
+using (FileStream fs = File.Open(@"source\cert.pub", FileMode.Open, FileAccess.Read, FileShare.Read))
+using (StreamReader sr = new(fs)) {
+    // Import
+    edDsa.ImportFromPem(sr.ReadToEnd());
+}
+
+// or read public key from other sources - JWK, X509 Certificate
+
+// Verify
+bool result = edDsa.Verify(System.Text.Encoding.UTF8.GetBytes(testMessage), signature);
+```
+
+Major steps are the same as Elliptic-Curve Digital Signature Algorithm. The difference is that the EdDsa class is used instead of ECDsa. You have:
+1. Create some EdDsa object
+2. Read the private key from PEM, JWK, PFX or other source
+3. Sign the message
+4. For Verifing:
+    1. Create some EdDsa object
+    2. Read the public key from PEM, JWK, X509 Certificate or other source
+    3. Verify the message - using the signature and original message
+
+### Next - JWS, JWK jAdES
+
+In the current project `CryptoEx.Ed` I have also extended the logic from the core library `CryptoEx`, related to JSON signatures, to support EdDSA. So if you are interested in these topics, please, refer to the next Wiki page.
