@@ -162,7 +162,7 @@ public class JWSSigner
     /// <param name="hashAlgorithm">Hash algorithm, mainly for RSA</param>
     /// <param name="useRSAPSS">In case of RSA, whether to use RSA-PSS</param>
     /// <exception cref="ArgumentException">Invalid private key type</exception>
-    public virtual void SetNewSigningKey(AsymmetricAlgorithm signer, HashAlgorithmName? hashAlgorithm = null, bool useRSAPSS = false);
+    public void SetNewSigningKey(AsymmetricAlgorithm signer, HashAlgorithmName? hashAlgorithm = null, bool useRSAPSS = false);
 
     /// <summary>
     /// Change the signing key. This is useful for example when you want to sign with a new key.
@@ -171,7 +171,7 @@ public class JWSSigner
     /// </summary>
     /// <param name="signer">The private key</param>
     /// <exception cref="ArgumentException">Invalid private key type</exception>
-    public virtual void SetNewSigningKey(HMAC signer);
+    public void SetNewSigningKey(HMAC signer);
 
     /// <summary>
     /// Attach the signer's certificate to the JWS. ONLY public part of the certificate is used.
@@ -192,7 +192,7 @@ public class JWSSigner
     /// <param name="typHeaderparameter">Optionally the 'typ' header parameter https://www.rfc-editor.org/rfc/rfc7515#section-4.1.9,
     /// to put in the header.
     /// </param>
-    public virtual void Sign(ReadOnlySpan<byte> payload, string? mimeType = null, string? typHeaderparameter = null);
+    public void Sign(ReadOnlySpan<byte> payload, string? mimeType = null, string? typHeaderparameter = null);
 
     /// <summary>
     /// Verify the JWS
@@ -211,7 +211,7 @@ public class JWSSigner
     /// </param>
     /// <returns>True / false = valid / invalid signature check</returns>
     /// <exception cref="ArgumentException">Some issues exists with the arguments and/or keys provided to this method</exception>
-    public virtual bool Verify<T>(IReadOnlyList<object> keys, Func<T, bool>? resolutor = null) where T : JWSHeader;
+    public bool Verify<T>(IReadOnlyList<object> keys, Func<T, bool>? resolutor = null) where T : JWSHeader;
 
     /// <summary>
     /// Encode JWS 
@@ -232,7 +232,7 @@ public class JWSSigner
     /// <param name="payload">The payload in JWS</param>
     /// <returns>A collection of JWS headers. Generally will be one, unless JWS is signed by multiple signer.
     /// If signed by multiple signers will return more then one header - for each signer</returns>
-    public virtual ReadOnlyCollection<T> Decode<T>(ReadOnlySpan<char> signature, out byte[] payload) where T : JWSHeader;
+    public ReadOnlyCollection<T> Decode<T>(ReadOnlySpan<char> signature, out byte[] payload) where T : JWSHeader;
 ```
 
 To use the class, you for example may follow these steps:

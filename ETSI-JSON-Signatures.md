@@ -72,7 +72,7 @@ public class ETSISigner : JWSSigner
     /// <param name="typHeaderparameter">Optionally the 'typ' header parameter https://www.rfc-editor.org/rfc/rfc7515#section-4.1.9,
     /// to put in the header.
     /// </param>
-    public virtual void SignDetached(Stream attachement, string? optionalPayload = null, string mimeTypeAttachement = "octet-stream", string? mimeType = null, string? typHeaderparameter = null);
+    public void SignDetached(Stream attachement, string? optionalPayload = null, string mimeTypeAttachement = "octet-stream", string? mimeType = null, string? typHeaderparameter = null);
 
     /// <summary>
     /// Digitally sign the attachement, optional payload and protected header in detached mode
@@ -86,7 +86,7 @@ public class ETSISigner : JWSSigner
     /// <param name="typHeaderparameter">Optionally the 'typ' header parameter https://www.rfc-editor.org/rfc/rfc7515#section-4.1.9,
     /// to put in the header.
     /// </param>
-    public virtual async Task SignDetachedAsync(Stream attachement, string? optionalPayload = null, string mimeTypeAttachement = "octet-stream", string? mimeType = null, string? typHeaderparameter = null);
+    public async Task SignDetachedAsync(Stream attachement, string? optionalPayload = null, string mimeTypeAttachement = "octet-stream", string? mimeType = null, string? typHeaderparameter = null);
 
     /// <summary>
     /// Verify the signature of an enveloped JWS
@@ -96,7 +96,7 @@ public class ETSISigner : JWSSigner
     /// <param name="cInfo">returns the context info about the signature</param>
     /// <returns>True signature is valid. False - no it is invalid</returns>
     /// <exception cref="NotSupportedException">Some more advanced ETSI detached signatures, that are not yet implemented</exception>
-    public virtual bool Verify(ReadOnlySpan<char> signature, out byte[] payload, out ETSIContextInfo cInfo);
+    public bool Verify(ReadOnlySpan<char> signature, out byte[] payload, out ETSIContextInfo cInfo);
 
     /// <summary>
     /// Verify the detached signature
@@ -107,7 +107,7 @@ public class ETSISigner : JWSSigner
     /// <param name="cInfo">Etsi headers returnd by Decode method</param>
     /// <returns>True / false = valid / invalid signature check</returns>
     /// <exception cref="NotSupportedException">Some more advanced ETSI detached signatures, that are not yet implemented</exception>
-    public virtual bool VerifyDetached(Stream attachement, ReadOnlySpan<char> signature, 
+    public bool VerifyDetached(Stream attachement, ReadOnlySpan<char> signature, 
                                         out byte[] payload, out ETSIContextInfo cInfo);
 
     /// <summary>
@@ -125,7 +125,7 @@ public class ETSISigner : JWSSigner
     /// <param name="cInfo">Etsi headers returnd by Decode method</param>
     /// <returns>True / false = valid / invalid signature check</returns>
     /// <exception cref="NotSupportedException">Some more advanced ETSI detached signatures, that are not yet implemented</exception>
-    public virtual async Task<bool> VerifyDetachedAsync(Stream attachement, string signature);
+    public async Task<bool> VerifyDetachedAsync(Stream attachement, string signature);
 
     /// <summary>
     /// Extract only the ETSI context info and payload, from the signature.

@@ -11,3 +11,5 @@
 [JSON Web Signature JWS](https://github.com/agyonov/CryptoEx/wiki/JSON-Web-Signature-JWS)
 
 [ETSI JSON Signatures](https://github.com/agyonov/CryptoEx/wiki/ETSI-JSON-Signatures)
+
+[Ed Algorithms in .NET similar way](https://github.com/agyonov/CryptoEx/wiki/Ed-Algorithms-in-Dotnet-similar-way)

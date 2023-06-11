@@ -20,7 +20,7 @@ The class has few public methods that are used to sign and verify XML documents.
 /// <param name="payload">The payload - original XML file</param>
 /// <param name="cert">The certificate. ONLY Public part is used! The PrivateKey is proided in constructor!</param>
 /// <returns>The Xml Signature element</returns>
-public virtual XmlElement Sign(XmlDocument payload, X509Certificate2 cert);
+public XmlElement Sign(XmlDocument payload, X509Certificate2 cert);
 
  /// <summary>
 /// Digitally sign the xml document as enveloping
@@ -28,7 +28,7 @@ public virtual XmlElement Sign(XmlDocument payload, X509Certificate2 cert);
 /// <param name="payload">The payload - original XML file</param>
 /// <param name="cert">The certificate. ONLY Public part is used! The PrivateKey is proided in constructor!</param>
 /// <returns>The Xml Signature element</returns>
-public virtual XmlElement SignEnveloping(XmlDocument payload, X509Certificate2 cert);
+public XmlElement SignEnveloping(XmlDocument payload, X509Certificate2 cert);
 
 /// <summary>
 /// Digitally sign the attachement as XML signature.
@@ -39,7 +39,7 @@ public virtual XmlElement SignEnveloping(XmlDocument payload, X509Certificate2 c
 /// <param name="cert">The certificate. ONLY Public part is used! The PrivateKey is proided in constructor!</param>
 /// <param name="payload">OPTIONAL payload - XML file</param>
 /// <returns>The Xml Signature element</returns>
-public virtual XmlElement SignDetached(Stream attachement, X509Certificate2 cert, XmlDocument? payload = null);
+public XmlElement SignDetached(Stream attachement, X509Certificate2 cert, XmlDocument? payload = null);
 
 /// <summary>
 /// Verify the signature of an enveloped XML document
@@ -47,7 +47,7 @@ public virtual XmlElement SignDetached(Stream attachement, X509Certificate2 cert
 /// <param name="payload">The XML signature document</param>
 /// <param name="cInfo">returns the context info about the signature</param>
 /// <returns>True signature is valid. False - no it is invalid</returns>
-public virtual bool Verify(XmlDocument payload, out ETSIContextInfo cInfo);
+public bool Verify(XmlDocument payload, out ETSIContextInfo cInfo);
 
 /// <summary>
 /// Verify the signature of an detached XML document
@@ -55,7 +55,7 @@ public virtual bool Verify(XmlDocument payload, out ETSIContextInfo cInfo);
 /// <param name="payload">The XML signature document</param>
 /// <param name="cert">returns the signing certificate</param>
 /// <returns>True signature is valid. False - no it is invalid</returns>
-public virtual bool VerifyDetached(Stream attachement, XmlDocument payload, out ETSIContextInfo cInfo);
+public bool VerifyDetached(Stream attachement, XmlDocument payload, out ETSIContextInfo cInfo);
 
 /// <summary>
 /// Add timestamping
@@ -64,7 +64,7 @@ public virtual bool VerifyDetached(Stream attachement, XmlDocument payload, out 
 /// response from the server
 /// </param>
 /// <param name="signedDoc">The signed document</param>
-public virtual async Task AddTimestampAsync(Func<byte[], CancellationToken, Task<byte[]>> funcAsync, XmlDocument signedDoc, CancellationToken ct = default)
+public async Task AddTimestampAsync(Func<byte[], CancellationToken, Task<byte[]>> funcAsync, XmlDocument signedDoc, CancellationToken ct = default)
 ```
 In the test project you can find examples how to use the methods. The examples are in the **CryptoEx.Tests.TestETSIXml** file.
 
