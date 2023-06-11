@@ -81,6 +81,9 @@ The methods in the newly `facade` classes override or are similar to the methods
 
 #### Auxiliary methods
 
-There is a bunch of method auxiliary to import / export the public / private keys to PEM and DER encoded formats. There are couple of methods to load key material from X509 Certificates and PFX files.
+There is a bunch of auxiliary methods to import / export public / private keys from and to PEM and DER encoded formats. There are couple of methods to load key material from X509 Certificates and PFX files.
 
-Please, refer to the source code of the test project for examples, how to use them. The test methods may be found in classes `CryptoEx.Tests.TestEdDsa` and `CryptoEx.Tests.TestEdDH_ImportExport`. 
+Please, refer to the source code of the test project for examples, how to use them. These test methods may be found in classes `CryptoEx.Tests.TestEdDsa` and `CryptoEx.Tests.TestEdDH_ImportExport`. 
+
+#### Key generation
+
