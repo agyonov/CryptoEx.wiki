@@ -30,7 +30,12 @@ classDiagram
     EDAlgorithm <|-- EdDsa
     note for AsymmetricAlgorithm "This is standard .NET class"
     class AsymmetricAlgorithm
+    <<Abstract>> AsymmetricAlgorithm
+    note for EDAlgorithm "This is base class for Ed algorithms"
     class EDAlgorithm
+    <<Interface>> EDAlgorithm
+    note for EdDH "This is class for X25519 and X448 key exchange"
     class EdDH
+    note for EdDsa "This is class for Ed25519 and Ed448 digital signatures"
     class EdDsa
 ```
