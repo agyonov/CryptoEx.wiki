@@ -70,9 +70,17 @@ classDiagram
     class ECDsa {
         This is class for Elliptic Curve Digital Signature Algorithm
     }
-    AsymmetricAlgorithm <|-- EDAlgorithm
-    EDAlgorithm <|-- EdDH
-    EDAlgorithm <|-- EdDsa
+    AsymmetricAlgorithm <|-- ECAlgorithm
+    ECAlgorithm <|-- ECDiffieHellman
+    ECAlgorithm <|-- ECDsa
 ```
 
 The methods in the newly `facade` classes override or are similar to the methods in the .NET classes for ECC.
+
+### Methods
+
+#### Auxiliary methods
+
+There is a bunch of method auxiliary to import / export the public / private keys to PEM and DER encoded formats. There are couple of methods to load key material from X509 Certificates and PFX files.
+
+Please, refer to the source code of the test project for examples, how to use them. The test methods may be found in classes `CryptoEx.Tests.TestEdDsa` and `CryptoEx.Tests.TestEdDH_ImportExport`. 
