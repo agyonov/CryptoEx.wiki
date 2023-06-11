@@ -155,7 +155,7 @@ Major steps are the same as Elliptic-Curve Diffie-Hellman key exchange. The diff
 
 #### Digital signatures
 
-As HOW-TO for digital, please, refer to the source code of the test project. The test methods may be found in class `CryptoEx.Tests.TestEdDsa`. Basically it may be something like: 
+As HOW-TO for digital signing and verifying, please, refer to the source code of the test project. The test methods may be found in class `CryptoEx.Tests.TestEdDsa`. Basically it may be something like: 
 
 ```csharp
 // Some test message
