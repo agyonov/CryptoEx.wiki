@@ -19,6 +19,7 @@ There are also other libraries that provide support for Ed algorithms in .NET, s
 
  ### Some class diagrams
 
+The main classes that implement the `facade` for algorithms may be seen as:
 
 ```mermaid
 ---
@@ -45,3 +46,33 @@ classDiagram
     EDAlgorithm <|-- EdDH
     EDAlgorithm <|-- EdDsa
 ```
+
+They closely resemble the classes in .NET for Elliptic-Curves:
+
+```mermaid
+---
+title: Classes for EdCC Algorithms in .NET
+---
+classDiagram
+    direction TD
+    class AsymmetricAlgorithm { 
+        <<Abstract>>
+        This is standard .NET class
+    }
+    class ECAlgorithm {
+        <<Abstract>>
+        This is base class for ECC algorithms
+    }
+    
+    class ECDiffieHellman {
+        This is class for Elliptic Curve Diffie-Hellman key exchange
+    }
+    class ECDsa {
+        This is class for Elliptic Curve Digital Signature Algorithm
+    }
+    AsymmetricAlgorithm <|-- EDAlgorithm
+    EDAlgorithm <|-- EdDH
+    EDAlgorithm <|-- EdDsa
+```
+
+The methods in the newly `facade` classes override or are similar to the methods in the .NET classes for ECC.
