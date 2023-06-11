@@ -24,9 +24,13 @@ There are also other libraries that provide support for Ed algorithms in .NET, s
 ---
 title: Classes for Ed Algorithms in .NET similar way
 ---
-graph TD;
-    A-->B;
-    A-->C;
-    B-->D;
-    C-->D;
+classDiagram
+    AsymmetricAlgorithm <|-- EDAlgorithm
+    EDAlgorithm <|-- EdDH
+    EDAlgorithm <|-- EdDsa
+    note for AsymmetricAlgorithm "This is standard .NET class"
+    class AsymmetricAlgorithm
+    class EDAlgorithm
+    class EdDH
+    class EdDsa
 ```
