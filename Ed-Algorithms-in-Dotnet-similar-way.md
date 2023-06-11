@@ -28,18 +28,18 @@ classDiagram
     direction TD
     class AsymmetricAlgorithm { 
         <<Abstract>>
-        note "This is standard .NET class"
+        This is standard .NET class
     }
     class EDAlgorithm {
         <<Abstract>>
-        note "This is base class for Ed algorithms"
+        This is base class for Ed algorithms
     }
     
     class EdDH {
-        note "This is class for X25519 and X448 key exchange"
+        This is class for X25519 and X448 key exchange
     }
     class EdDsa {
-        note for EdDsa "This is class for Ed25519 and Ed448 digital signatures"
+        This is class for Ed25519 and Ed448 digital signatures
     }
     AsymmetricAlgorithm <|-- EDAlgorithm
     EDAlgorithm <|-- EdDH
