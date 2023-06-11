@@ -26,19 +26,23 @@ title: Classes for Ed Algorithms in .NET similar way
 ---
 classDiagram
     direction RL
+     note for AsymmetricAlgorithm "This is standard .NET class"
     class AsymmetricAlgorithm { 
-        <<Abstract>> AsymmetricAlgorithm
-        note for AsymmetricAlgorithm "This is standard .NET class"
+        <<Abstract>>
+       
     }
+    note for EDAlgorithm "This is base class for Ed algorithms"
     class EDAlgorithm {
-        <<Abstract>> EDAlgorithm
-        note for EDAlgorithm "This is base class for Ed algorithms"
+        <<Abstract>>
+        
     }
+    note for EdDH "This is class for X25519 and X448 key exchange"
     class EdDH {
-        note for EdDH "This is class for X25519 and X448 key exchange"
+        
     }
+    note for EdDsa "This is class for Ed25519 and Ed448 digital signatures"
     class EdDsa {
-        note for EdDsa "This is class for Ed25519 and Ed448 digital signatures"
+        
     }
     AsymmetricAlgorithm <|-- EDAlgorithm
     EDAlgorithm <|-- EdDH
