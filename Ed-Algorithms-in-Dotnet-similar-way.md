@@ -87,3 +87,68 @@ Please, refer to the source code of the test project for examples, how to use th
 
 #### Key generation
 
+As HOW-TO for key generation, please, refer to the source code of the test project. The test methods may be found in class `CryptoEx.Tests.TestEdDH`. Basically it may be something like: 
+    
+```csharp
+// Define some shared context and text
+byte[] context = Encoding.UTF8.GetBytes("Shared context bytes");
+string palinText = "This is a test string to encrypt and decrypt";
+
+// ================= Alice's side =================
+// Create some asymetric keys
+EdDH alice = EdDH.Create(EdAlgorithm.X25519);
+
+// Here Alice shall send her public key to Bob
+// Export it to JWK, PEM or DER format
+// and send it to Bob via some media / network.
+
+// ================= Bob's side =================
+
+// Define buffers
+byte[] cypher = new byte[palinText.Length];
+byte[] tag = new byte[16];
+
+// Create some asymetric keys
+EdDH bob = EdDH.Create(EdAlgorithm.X25519);
+
+// Define symmetric keys & nonce values buffer
+byte[] bobsKey = new byte[44];
+
+// Generate Bob's simetric key - using Alice's public key
+int bobGet = bob.GenerateBytesKDM(alice, SHA256.Create(), context, bobsKey);
+
+// Create AES
+AesGcm aesBob = new(bobsKey[..32]);
+
+// Encrypt
+aesBob.Encrypt(bobsKey[32..], Encoding.UTF8.GetBytes(palinText), cypher, tag);
+
+// Here Bob shall send the cypher, tag and his public key to Alice 
+// Export it to JWK, PEM or DER format. Pack it together with cypher and tag
+// and send it to Alice via some media / network.
+
+// ================= Alice's side =================
+
+// Define buffers
+byte[] decryptResult = new byte[cypher.Length];
+
+// Define symmetric keys & nonce values buffer
+byte[] aliceKey = new byte[44];
+
+// Generate Alice's simetric key - using Bob's public key
+int aliceGen = alice.GenerateBytesKDM(bob, SHA256.Create(), context, aliceKey);
+
+// Create AES
+AesGcm aesAlice = new(aliceKey[..32]);
+
+// Decrypt
+aesAlice.Decrypt(aliceKey[32..], cypher, tag, decryptResult);
+```
+
+Basically major steps are the same as Elliptic-Curve Diffie-Hellman key exchange. The difference is that the EdDH class is used instead of ECDiffieHellman. You have:
+1. Alice creates her key pair and sends her public key to Bob
+2. Bob creates his key pair 
+3. Bob generates the symmetric key using Alice's public key and his private key
+4. Bob encrypts the message using the symmetric key and sends the cypher, tag and his public key to Alice
+5. Alice generates the symmetric key using Bob's public key and her private key - it is the same symmetric key as Bob's
+6. Alice decrypts the message using the symmetric key
