@@ -9,11 +9,19 @@ The goal is to implement the algorithms for Ed25519, Ed448, X25519 and X488 in a
 
 There are also other libraries that provide support for Ed algorithms in .NET, such as:
   - BouncyCastle
-  - libsodium
+  - *libsodium* based wrappers
  
- But, I have found them to do it in a API wise way different from what is the approach in mainstream .NET. So, I have decided to implement the algorithms in a similar way to what is done in .NET. 
+But, they do implement Ed stuff in a API-wise way different from what is the approach in mainstream .NET. So, I have decided to implement the algorithms in a similar way to what is done in .NET. 
 
- I must say that the core implementation of the algorithms is not mine. I have used the implementation from **Bouncy Castle**. I have just added some *facade* classes to adjust the API surface to be more *.NET way* similar. I have also added some tests to verify the implementation and to be used as an examples.
+It must be said that **the core implementation of the algorithms is from Bouncy Castle** project. I have just added some *facade* classes to adjust the API surface to be more *.NET way* similar. This is done deliberately, based on the following:
+
+1. Implementation of the cryptographic algorithms is not trivial. It is better to rely on well tested and proven code.
+2. Besides, it is not a matter to just implement the core algorithm logic, but also to maintain it. This, also, is not a trivial task in terms of organization and resources.
+3. Putting several classes, as a `facade`, in front of the core implementation allows to achieve the goal of having the API surface similar to the one in .NET and to have the core implementation separated from the facade, but still be a well developed and maintained.
+
+I do believe the above is a good, balanced approach.
+
+### JWK, JWS, jAdES
 
  Also, I have extended the the **JWS** and **jAdES** classes from the `CryptoEx` library to support the Ed algorithms. You can read another Wiki page about this - [EdDSA for JWS and jAdES](https://github.com/agyonov/CryptoEx/wiki/EdDSA-for-JWS-&-jAdES).
 
