@@ -91,7 +91,7 @@ pubCert.GetEdDsaPublicKey());
 signer.Verify<JWSHeader>(new AsymmetricAlgorithm[] { pubCert.GetEdDsaPublicKey()! }, null);
 ```
 
-As you can see (if you compare it with the usage of the base classes [JSON Web Signature JWS](https://github.com/agyonov/CryptoEx/wiki/JSON-Web-Signature-JWS)) the main difference is just instantiating the new class - `JWSSignerEd`.
+As you can see (if you compare it with the usage of the base classes [JSON Web Signature JWS](https://github.com/agyonov/CryptoEx/wiki/JSON-Web-Signature-JWS)) the main difference is just when instantiating the new class - `JWSSignerEd`.
 
 The same is true and for the jAdES signatures. Basically:
 
@@ -113,7 +113,7 @@ var jSign = signer.Encode(JWSEncodeTypeEnum.Compact);
 signer.Verify(jSign, out byte[] _, out ETSIContextInfo _);
 ```
 
-Again (if you compare it with the usage of the base classes [JSON Web Signature JWS](https://github.com/agyonov/CryptoEx/wiki/JSON-Web-Signature-JWS)) the main difference is just instantiating the new class - `ETSISignerEd`.
+Again (if you compare it with the usage of the base classes [JSON Web Signature JWS](https://github.com/agyonov/CryptoEx/wiki/JSON-Web-Signature-JWS)) the main difference is just when instantiating the new class - `ETSISignerEd`.
 
 ### Some comment on the approach taken
 
