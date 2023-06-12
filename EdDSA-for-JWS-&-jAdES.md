@@ -85,10 +85,10 @@ var pubCertEnc = headers[0].X5c?.FirstOrDefault();
 var pubCert = new X509Certificate2(Convert.FromBase64String(pubCertEnc));
 
 // Get public key as EdDsa
-pubCert.GetEdDsaPublicKey());
+AsymmetricAlgorithm? pubKey = pubCert.GetEdDsaPublicKey());
 
 // Verify
-signer.Verify<JWSHeader>(new AsymmetricAlgorithm[] { pubCert.GetEdDsaPublicKey()! }, null);
+signer.Verify<JWSHeader>(new AsymmetricAlgorithm[] { pubKey! }, null);
 ```
 
 As you can see (if you compare it with the usage of the base classes [JSON Web Signature JWS](https://github.com/agyonov/CryptoEx/wiki/JSON-Web-Signature-JWS)) the main difference is just when instantiating the new class - `JWSSignerEd`.
