@@ -1,6 +1,6 @@
 ## Ed Algorithms in .NET similar way
 
-The goal is to implement the algorithms for Ed25519, Ed448, X25519 and X488 in a .NET similar way. The issue is that these algorithms, currently, are not implemented in .NET "standard" libraries. It is understandable as the "standard" .NET approach is to rely on specific/basic cryptographic libraries, provided by the underlying operation system. Such as:
+The goal is to implement the algorithms for Ed25519, Ed448, X25519 and X488 in a .NET similar way. The issue is that these algorithms, currently, are not implemented in .NET "standard" libraries. It is understandable as the "standard" .NET approach is to rely on specific/basic cryptographic libraries, provided by the underlying operating system. Such as:
   - CNG for Windows
   - OpenSSL for Linux
   - on Mac OS I am not sure what is used lately...

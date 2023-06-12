@@ -2,7 +2,7 @@
 
 The goal is to extend the functionality in the **CryptoEx** library to support EdDSA signatures.
 
-The usage of these new extended classes is basically the same as the usage of the classes in in the base **CryptoEx** library, except that you need to instantiate the new classes.
+The usage of these new extended classes is basically the same as the usage of the classes in the base **CryptoEx** library, except that you need to instantiate the new classes.
 
 **NB. The new classes support BOTH RSA, ECDSA, HMACS(from the base class) AND EdDSA!**
 
