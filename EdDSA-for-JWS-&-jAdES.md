@@ -2,7 +2,7 @@
 
 The goal is to extend the functionality in the **CryptoEx** library to support EdDSA signatures.
 
-The usage these new extended classes is basically the same as the usage of the classes in in the base **CryptoEx** library, except that you need to instantiate the new classes.
+The usage of these new extended classes is basically the same as the usage of the classes in in the base **CryptoEx** library, except that you need to instantiate the new classes.
 
 ### For JWK - EdDSA
 
@@ -10,22 +10,22 @@ There are 3 (three) new extension methods:
 
 ```csharp
 /// <summary>
-    /// Gets the EdDsa public key from the jwk or null if the jwk does not have an EdDsa public key.
-    /// </summary>
-    public static EdDsa.EdDsa? GetEdDsaPublicKey(this Jwk jwk);
+/// Gets the EdDsa public key from the jwk or null if the jwk does not have an EdDsa public key.
+/// </summary>
+public static EdDsa.EdDsa? GetEdDsaPublicKey(this Jwk jwk);
 
-    /// <summary>
-    /// Gets the EdDsa private key from the jwk or null if the jwk does not have an EdDsa private key.
-    /// </summary>
-    public static EdDsa.EdDsa? GetEdDsaPrivateKey(this Jwk jwk);
+/// <summary>
+/// Gets the EdDsa private key from the jwk or null if the jwk does not have an EdDsa private key.
+/// </summary>
+public static EdDsa.EdDsa? GetEdDsaPrivateKey(this Jwk jwk);
 
-    /// <summary>
-    /// Get Jwk from EdDsa key
-    /// </summary>
-    /// <param name="key">The EdDsa key</param>
-    /// <param name="includePrivateKey">True / Flase to include or not to include private key. Default is 'false'.</param>
-    /// <returns>The JWK that holds the EdKey</returns>
-    public static JwkEd GetJwk(this EdDsa.EdDsa key, bool includePrivateKey = false);
+/// <summary>
+/// Get Jwk from EdDsa key
+/// </summary>
+/// <param name="key">The EdDsa key</param>
+/// <param name="includePrivateKey">True / Flase to include or not to include private key. Default is 'false'.</param>
+/// <returns>The JWK that holds the EdKey</returns>
+public static JwkEd GetJwk(this EdDsa.EdDsa key, bool includePrivateKey = false);
 ```
 
 that bring the functionality to get the EdDsa key from the JWK and get JWK from EdDsa keys. These may be found in the `CryptoEx.Ed.JWK` namespace and are used in the same way as methods for RSA and EcDsa - [JSON Web Signature JWS](https://github.com/agyonov/CryptoEx/wiki/JSON-Web-Signature-JWS).
@@ -58,7 +58,7 @@ classDiagram
     JWSSigner <|-- ETSISigner
 ```
 
-You can use them in the exact same way as the base classes. The only difference is that you need to instantiate the new classes. For example you may look at some test that are using the new classes, from the **CryptoEx.Tests** project, in the `CryptoEx.Tests.TestETSIEdDSA.cs` file.
+You can use them in the exact same way as the base classes. The only difference is that you need to instantiate the new classes. For example you may look at some tests that are using the new classes, from the **CryptoEx.Tests** project, in the `CryptoEx.Tests.TestETSIEdDSA.cs` file.
 
 Basically:
 
