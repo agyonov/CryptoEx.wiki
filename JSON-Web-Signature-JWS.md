@@ -11,7 +11,7 @@ The current library is focussed on JWS and JWK (at least for the moment).
 
 A JSON object may be several different things, like most well know JSON Web Token (JWT), but also it can be any valid JSON data object that represents any meaningful business entity / entities.
 
-The library tries to be as generic as possible, so it can be used for any JSON object, for example it is not focused JWTs (as there are many good libraries that deal with JWTs).
+The library tries to be as generic as possible, so it can be used for any JSON object, for example it is not focused on JWTs (as there are many good libraries that deal with JWTs).
 
 ## Main Features (Areas of Focus)
 
