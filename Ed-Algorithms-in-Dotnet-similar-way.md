@@ -13,7 +13,7 @@ There are also other libraries that provide support for Ed algorithms in .NET, s
  
 But, they do implement Ed stuff in a API-wise way different from what is the approach in mainstream .NET. So, I have decided to implement the algorithms in a similar way to what is done in .NET. 
 
-It must be said that **the core implementation of the algorithms is from Bouncy Castle** project. I have just added some *facade* classes to adjust the API surface to be more *.NET way* similar. This is done deliberately, based on the following:
+It must be said that **the core implementation of the cryptographic algorithms, in current project, comes from Bouncy Castle** project. I have just added some *facade* classes to adjust the API surface to be more *.NET way* similar. This is done deliberately, based on the following:
 
 1. Implementation of the cryptographic algorithms is not trivial. It is better to rely on well tested and proven code.
 2. Besides, it is not a matter to just implement the core algorithm logic, but also to maintain it. This, also, is not a trivial task in terms of organization and resources.
