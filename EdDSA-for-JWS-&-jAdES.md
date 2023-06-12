@@ -4,6 +4,8 @@ The goal is to extend the functionality in the **CryptoEx** library to support E
 
 The usage of these new extended classes is basically the same as the usage of the classes in in the base **CryptoEx** library, except that you need to instantiate the new classes.
 
+**NB. The new classes support BOTH RSA, ECDSA, HMACS(from the base class) AND EdDSA!**
+
 ### For JWK - EdDSA
 
 There are 3 (three) new extension methods:
@@ -112,3 +114,13 @@ signer.Verify(jSign, out byte[] _, out ETSIContextInfo _);
 ```
 
 Again (if you compare it with the usage of the base classes [JSON Web Signature JWS](https://github.com/agyonov/CryptoEx/wiki/JSON-Web-Signature-JWS)) the main difference is just instantiating the new class - `ETSISignerEd`.
+
+### Some comment on the approach taken
+
+The approach taken in bringing the support for EdDSA (see [Ed Algorithms in .NET similar way](https://github.com/agyonov/CryptoEx/wiki/Ed-Algorithms-in-Dotnet-similar-way)) as a `facade` to **Bouncy Castle** library pays very well in extending base JWS and jAdES functionality to support EdDSA. 
+
+It is:
+
+1. The extension logic is in the new classes - `JWSSignerEd` and `ETSISignerEd` and is very simple and easy to understand (around 20-30 lines probably).
+2. Utilizes well known and maintained library - **Bouncy Castle**, for cryptographic operations, for new EdDSA.
+3. Eventually when support for Ed25519 and Ed448, comes to standard .NET, the dependency on Bouncy Castle can be removed without affecting seriously the client logic that uses the new API.

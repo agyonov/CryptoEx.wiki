@@ -21,6 +21,8 @@ It must be said that **the core implementation of the cryptographic algorithms, 
 
 I do believe the above is a good, balanced approach.
 
+**And, eventually when support for Ed25519, Ed448, X25519 and X448, comes to standard .NET, the dependency on Bouncy Castle can be removed without affecting seriously the client logic that uses the new API.**
+
 ### JWK, JWS, jAdES
 
  Also, I have extended the the **JWS** and **jAdES** classes from the `CryptoEx` library to support the Ed algorithms. You can read another Wiki page about this - [EdDSA for JWS and jAdES](https://github.com/agyonov/CryptoEx/wiki/EdDSA-for-JWS-&-jAdES).
