@@ -102,7 +102,7 @@ The current library does implement a class - **JWSSigner** that allows you to si
 
 The class is **ready for use**. And in the current Wiki topic it is shown how to use it. 
 
-It is a **complete implementation** of the basic JWS standard. It is **complete implementation with all of it's possible extensions** !
+It is a **complete implementation** of the basic JWS standard. It is **NOT a complete implementation with all of it's possible extensions** !
 
 BUT, it is a good starting point for your own implementation, if you need some more specific or edge case. You can extend the class and override the methods that you need to change. Or you can write your own logic and use the class as a reference / example.
 
