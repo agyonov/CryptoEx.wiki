@@ -6,6 +6,7 @@ There are other complimentary standards around JWS, such as:
 - [RFC 7516](https://www.rfc-editor.org/rfc/rfc7516.html) for encryption, so called JWE.
 - [RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html) for key management, so called JWK.
 - [RFC 7518](https://www.rfc-editor.org/rfc/rfc7518.html) for algorithm identification in use with JSON.
+- [RFC 7797](https://datatracker.ietf.org/doc/html/rfc7797) for Unencoded Payload Option
 
 The current library is focussed on JWS and JWK (at least for the moment).
 
@@ -99,9 +100,9 @@ To use these you can follow steps like these:
 
 The current library does implement a class - **JWSSigner** that allows you to sign and verify JSON documents according to the JWS standards.
 
-The class is **ready for use for the most common scenarios**. And in the current Wiki topic it is shown how to use it. 
+The class is **ready for use**. And in the current Wiki topic it is shown how to use it. 
 
-However, it is not a **complete implementation** of the whole JWS standard with all of it's possible extensions!
+It is a **complete implementation** of the basic JWS standard. It is **complete implementation with all of it's possible extensions** !
 
 BUT, it is a good starting point for your own implementation, if you need some more specific or edge case. You can extend the class and override the methods that you need to change. Or you can write your own logic and use the class as a reference / example.
 
@@ -182,6 +183,16 @@ public class JWSSigner
     public void AttachSignersCertificate(X509Certificate2 cert, IReadOnlyList<X509Certificate2>? additionalCertificates = null);
 
     /// <summary>
+    /// Attach the onter signer's properties to the JWS. This is optional and is only used to add the jku, jwk, kid, x5u header.
+    /// Can be tought as an alternative to 'AttachSignersCertificate' method.
+    /// </summary>
+    /// <param name="Jku">Optionally URL to download signer's JWK set</param>
+    /// <param name="JwKey">Optionally some JWK key to use for signature verification</param>
+    /// <param name="Kid">Optionally Key ID</param>
+    /// <param name="X5u">Optionally URL to download signer's certificate.</param>
+    public void AttachSignersOthersProperties(string? Jku = null, Jwk? JwKey = null, string? Kid = null, string? X5u = null);
+
+    /// <summary>
     /// Digitally sign the payload and protected header.
     /// You may call this method multiple times to add multiple signatures, BEFORE calling 'Encode'.
     /// If you put multiple signatures, you'd better set a new signing key before calling this method,
@@ -192,7 +203,11 @@ public class JWSSigner
     /// <param name="typHeaderparameter">Optionally the 'typ' header parameter https://www.rfc-editor.org/rfc/rfc7515#section-4.1.9,
     /// to put in the header.
     /// </param>
-    public void Sign(ReadOnlySpan<byte> payload, string? mimeType = null, string? typHeaderparameter = null);
+    /// <param name="b64">Wheter to use an Unencoded Payload Option - https://www.rfc-editor.org/rfc/rfc7797.
+    /// By defult it is not used, so the payload is encoded. 
+    /// If you want to use it, set it to FALSE. And use it carefully and with understanding.
+    /// </param>
+    public void Sign(ReadOnlySpan<byte> payload, string? mimeType = null, string? typHeaderparameter = null, bool? b64 = null);
 
     /// <summary>
     /// Verify the JWS
@@ -233,6 +248,13 @@ public class JWSSigner
     /// <returns>A collection of JWS headers. Generally will be one, unless JWS is signed by multiple signer.
     /// If signed by multiple signers will return more then one header - for each signer</returns>
     public ReadOnlyCollection<T> Decode<T>(ReadOnlySpan<char> signature, out byte[] payload) where T : JWSHeader;
+
+    /// <summary>
+    /// Validates crytical header values, for an B64 signature
+    /// </summary>
+    /// <param name="header">The header</param>
+    /// <returns>True - present and understood. Flase - other case</returns>
+    public static bool B64Resolutor(JWSHeader header);
 ```
 
 To use the class, you for example may follow these steps:
@@ -297,3 +319,16 @@ One point that might not be obvious, at first glance, is that the class **JWSSig
 To add multiple signatures, you need to call the **SetNewSigningKey** and **Sign** methods multiple times, before calling the **Encode** method!
 
 **NB** For the full list of examples, please see the corresponding methods in class **CryptoEx.Tests.TestETSI** and check out the implementation code in the library itself for insights.
+
+##### B64 header - Unencoded Payload Option
+
+Another point of interest might be the so-called "Unencoded Payload Option" and related to it `b64 JWS signed header` parameter.
+
+The `Sign` method has a optional parameter - `b64`. If you do set it to **false** the produced JWS signature will be in an *Unencoded Payload*. If you do not set the
+`b64` parameter or set it to **true** the `Sign` method will produce JWS signature in common (normal), base64Url encoded format.
+
+The `Verify` method processes the signature in a correct way - it's logic understands the `b64` header parameter and tries to verify the signatures accordingly.
+
+There are some test methods, for the `b64` option. They are at the **CryptoEx.Tests.Test_B64_JWS_And_ETSI** class and you may look at them for example usage.
+
+For background information (specification) on the `b64` stuff, please have a look at: [RFC 7797](https://datatracker.ietf.org/doc/html/rfc7797).
