@@ -312,7 +312,7 @@ Basically you:
    2. Optionally - get the certificate used to sign it
    3. Verify the JWS
 
-##### Multiple signers
+### Multiple signers
 
 One point that might not be obvious, at first glance, is that the class **JWSSigner** supports multiple signers, just as the **JWS specification** does.
 
@@ -320,7 +320,7 @@ To add multiple signatures, you need to call the **SetNewSigningKey** and **Sign
 
 **NB** For the full list of examples, please see the corresponding methods in class **CryptoEx.Tests.TestETSI** and check out the implementation code in the library itself for insights.
 
-##### B64 header - Unencoded Payload Option
+### B64 header - Unencoded Payload Option
 
 Another point of interest might be the so-called "Unencoded Payload Option" and related to it `b64 JWS signed header` parameter.
 

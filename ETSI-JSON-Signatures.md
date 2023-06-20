@@ -72,7 +72,12 @@ public class ETSISigner : JWSSigner
     /// <param name="typHeaderparameter">Optionally the 'typ' header parameter https://www.rfc-editor.org/rfc/rfc7515#section-4.1.9,
     /// to put in the header.
     /// </param>
-    public void SignDetached(Stream attachement, string? optionalPayload = null, string mimeTypeAttachement = "octet-stream", string? mimeType = null, string? typHeaderparameter = null);
+    /// <param name="b64">Wheter to use an Unencoded Payload Option - https://www.rfc-editor.org/rfc/rfc7797.
+    /// By defult it is not used, so the payload is encoded. 
+    /// If you want to use it, set it to FALSE. And use it carefully and with understanding.
+    /// </param>
+    public void SignDetached(Stream attachement, string? optionalPayload = null, string mimeTypeAttachement = "octet-stream",
+                            string? mimeType = null, string? typHeaderparameter = null, bool? b64 = null);
 
     /// <summary>
     /// Digitally sign the attachement, optional payload and protected header in detached mode
@@ -86,7 +91,12 @@ public class ETSISigner : JWSSigner
     /// <param name="typHeaderparameter">Optionally the 'typ' header parameter https://www.rfc-editor.org/rfc/rfc7515#section-4.1.9,
     /// to put in the header.
     /// </param>
-    public async Task SignDetachedAsync(Stream attachement, string? optionalPayload = null, string mimeTypeAttachement = "octet-stream", string? mimeType = null, string? typHeaderparameter = null);
+    /// <param name="b64">Wheter to use an Unencoded Payload Option - https://www.rfc-editor.org/rfc/rfc7797.
+    /// By defult it is not used, so the payload is encoded. 
+    /// If you want to use it, set it to FALSE. And use it carefully and with understanding.
+    /// </param>
+    public async Task SignDetachedAsync(Stream attachement, string? optionalPayload = null, string mimeTypeAttachement = "octet-stream",
+                                        string? mimeType = null, string? typHeaderparameter = null, bool? b64 = null);
 
     /// <summary>
     /// Verify the signature of an enveloped JWS
@@ -179,4 +189,17 @@ Basically you:
 The class **ETSISigner** provides 2 (two) ***async*** methods for signing and verifying detached signatures. These are especially useful when the attachement is a big file, network stream and etc.
 
 To understand why it is so important to use these, you may also have a look to the topic [Base64Url Encode and Decode](https://github.com/agyonov/CryptoEx/wiki/Base64Url-Encoding-&-Decoding) in this Wiki. And more specifically to the section ***Interesting sample with large files and pipes***.
+
+### B64 header - Unencoded Payload Option
+
+Another point of interest might be the so-called "Unencoded Payload Option" and related to it `b64 JWS signed header` parameter.
+
+The `Sign` methods has a optional parameter - `b64`. If you do set it to **false** the produced jAdES signature will be in an *Unencoded Payload*. If you do not set the
+`b64` parameter or set it to **true** the `Sign` method will produce jAdES signature in common (normal), base64Url encoded format.
+
+The `Verify` methods processes the signature in a correct way - it's logic understands the `b64` header parameter and tries to verify the signatures accordingly.
+
+There are some test methods, for the `b64` option. They are at the **CryptoEx.Tests.Test_B64_JWS_And_ETSI** class and you may look at them for example usage.
+
+For background information (specification) on the `b64` stuff, please have a look at: [RFC 7797](https://datatracker.ietf.org/doc/html/rfc7797).
 
