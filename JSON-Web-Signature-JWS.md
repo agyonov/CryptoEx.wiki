@@ -106,7 +106,7 @@ It is a **complete implementation** of the basic JWS standard. It is **NOT a com
 
 BUT, it is a good starting point for your own implementation, if you need some more specific or edge case. You can extend the class and override the methods that you need to change. Or you can write your own logic and use the class as a reference / example.
 
-**NB** As an example of this approach and practical use-case, the current library implements the EU's advanced electronic signature for JSON, - the (jAdES) standard. For more information, please see the latter topic in this Wiki - [ETSI JSON Signatures](https://github.com/agyonov/CryptoEx/wiki/ETSI-JSON-Signatures).
+**NB** As an example of this approach and practical use-case, the current library implements the EU's advanced electronic signature for JSON - the (jAdES) standard. For more information, please see the latter topic in this Wiki - [ETSI JSON Signatures](https://github.com/agyonov/CryptoEx/wiki/ETSI-JSON-Signatures).
 
 #### JWSSigner class
 
@@ -141,7 +141,7 @@ public class JWSSigner
     public JWSSigner(AsymmetricAlgorithm signer, HashAlgorithmName hashAlgorithm, bool useRSAPSS = false);
 
     /// <summary>
-    /// A constructiror with an private key - RSA or ECDSA, used for signing
+    /// A constructiror with an private key - HMAC, used for signing
     /// </summary>
     /// <param name="signer">The private key</param>
     /// <exception cref="ArgumentException">Invalid private key type</exception>
@@ -150,7 +150,7 @@ public class JWSSigner
     /// <summary>
     /// Clear some data.
     /// Every thing except the signer and the HashAlgorithmName!
-    /// After calling 'Decode' and before calling 'Sign' next time you MUST call this method! 'Veryfy...' calls this method internally.
+    /// After calling 'Decode' and before calling 'Sign' next time you MUST call this method! 'Verify...' calls this method internally.
     /// </summary>
     public virtual void Clear();
 
@@ -289,12 +289,15 @@ if (rsaKey != null) {
     // Encode - produce JWS
     var jSign = signer.Encode();
 
-    // Decode 
-    var headers = signer.Decode<JWSHeader>(jSign, out byte[] _);
+    // Decode - get the 
+    ReadOnlyCollection<JWSHeader> headers = signer.Decode<JWSHeader>(jSign, out byte[] _);
     
     // OPTIONALLY get certificate used to sign it
     var pubCertEnc = headers[0].X5c?.FirstOrDefault();
     var pubCert = new X509Certificate2(Convert.FromBase64String(pubCertEnc));
+
+    // OR get the key used for verification by other means
+    // Like from the header - jwk option or from a URL (jku, x5u options, or from somewhere else)
 
     // Verify
     signer.Verify<JWSHeader>(new AsymmetricAlgorithm[] { pubCert.GetRSAPublicKey()! }, null);

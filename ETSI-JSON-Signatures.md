@@ -171,6 +171,10 @@ if (ecKey != null) {
 
     // Decode & verify
     bool result = signer.Verify(jSign, out byte[] _, out ETSIContextInfo _);
+    // Here you don not need to get the public key for verification by your own logic !
+    // The 'Verify' method does it. It is possible for the 'Verify' method
+    // To get the public key, because as per ETSI standard - the signer MUST
+    // place the signing certificate inside the 'ETSIHeader' JWS header!
 }
 ```
 Basically you:
