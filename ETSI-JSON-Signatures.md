@@ -67,7 +67,7 @@ public class ETSISigner : JWSSigner
     /// </summary>
     /// <param name="additionalCerts">Additional certificates, not included up until now</param>
     /// <param name="rVals">Revocation status values, for all certificates (signer and chain, timestamp and chain)</param>
-    public void AddValidatingMaterial(X509Certificate2[] additionalCerts, ETSIrVals? rVals = null)
+    public void AddValidatingMaterial(X509Certificate2[] additionalCerts, ETSIrVals? rVals = null);
 
     /// <summary>
     /// Digitally sign the attachement, optional payload and protected header in detached mode
