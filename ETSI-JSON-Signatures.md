@@ -55,12 +55,19 @@ public class ETSISigner : JWSSigner
     public override void Clear();
 
     /// <summary>
-    /// Add timestamping
+    /// Add timestamping. Mainly to produce the XADES BASELINE-T signature
     /// </summary>
     /// <param name="funcAsync">Async function that calls Timestamping server, with input data and returns 
     /// response from the server
     /// </param>
     public async Task AddTimestampAsync(Func<byte[], CancellationToken, Task<byte[]>> funcAsync, CancellationToken ct = default);
+
+    /// <summary>
+    /// Add some additional data objects for validation. Mainly to produce the XADES BASELINE-LT signature
+    /// </summary>
+    /// <param name="additionalCerts">Additional certificates, not included up until now</param>
+    /// <param name="rVals">Revocation status values, for all certificates (signer and chain, timestamp and chain)</param>
+    public void AddValidatingMaterial(X509Certificate2[] additionalCerts, ETSIrVals? rVals = null)
 
     /// <summary>
     /// Digitally sign the attachement, optional payload and protected header in detached mode
