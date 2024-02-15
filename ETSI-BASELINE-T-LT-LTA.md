@@ -13,9 +13,7 @@ in the signature document. This level aims to tackle the long-term availability 
 signature long time after its generation. This level aims to tackle the long-term availability and integrity of the
 validation material.
 
-With this library you can, for the time being (version 2.0), create **Baseline-B**, **Baseline-T** and **Baseline-LT** level signatures.
-
-**Baseline-LTA**, will come in a future version.
+With this library you can create **Baseline-B**, **Baseline-T**, **Baseline-LT** and **Baseline-LTA** level signatures.
 
 Tested & verified with [DSS Demonstration WebApp](https://ec.europa.eu/digital-building-blocks/DSS/webapp-demo/home).
 
@@ -27,6 +25,7 @@ In the previous article [ETSI XML Sigantures and detached content](https://githu
 You **must** start from there, because the general idea is to have a baseline signature and then to enhance it with a:
 - timestamp (for **Baseline-T**)
 - additional certificates and OCSP responses (for **Baseline-LT**)
+- archive timestamp (for **Baseline-LTA**)
 
 For this purpose there are two additional methods in the `ETSISignedXml` class:
 
@@ -47,8 +46,23 @@ public async Task AddTimestampAsync(Func<byte[], CancellationToken, Task<byte[]>
 /// <param name="ocspVals">Revocation status values, for all certificates (signer and chain, timestamp and chain). Raw RFC 6960 responses</param>
 /// <param name="signedDoc">The signed document</param>
 public void AddValidatingMaterial(XmlDocument signedDoc, X509Certificate2[] additionalCerts, List<byte[]>? ocspVals = null);
+
+/// <summary>
+/// Add archive timestamping. Mainly to produce XADES BASELINE-LTA signature
+/// </summary>
+/// <param name="funcAsync">Async function that calls Timestamping server, with input data and returns 
+/// response from the server</param>
+/// <param name="signedDoc">The signed document</param>
+/// <param name="attachement">In case of detached signature, with no payload option, provide the attachment, to be used as payload</param>
+/// <remarks>NB. This implementation only supports 1 (one) Transformation per Reference XML Element. For more complex scenarious,
+///  with more tham one Transfromations per Reference, you shall extend the ETSISignedXml class and override the current method.</remarks>
+public virtual async Task AddArchiveTimestampAsync(Func<byte[], CancellationToken, Task<byte[]>> funcAsync, XmlDocument signedDoc, byte[]? attachement = null, CancellationToken ct = default);
 ```
-As you can see, the `AddTimestampAsync` method is used to add a timestamp to the signature (thus producing **Baseline-T** signature). The `AddValidatingMaterial` method is used to add additional certificates and OCSP responses to the signature (thus producing  **Baseline-LT** signature).
+As you can see, the `AddTimestampAsync` method is used to add a timestamp to the signature (thus producing **Baseline-T** signature). 
+
+The `AddValidatingMaterial` method is used to add additional certificates and OCSP responses to the signature (thus producing  **Baseline-LT** signature).
+
+The `AddArchiveTimestampAsync` method is used to add archive timestamp to the signature (thus producing  **Baseline-LTA** signature).
 
 In the test project you can find examples how to use the methods. The examples are in the **CryptoEx.Tests.TestETSIXml** file.
 
@@ -117,6 +131,11 @@ public async Task Test_XML_RSA_Enveloped_Timestamped_LT()
 
         // UP TO HERE WE HAVE BASELINE LT !!!
 
+        // Add archive timestamp
+        await signer.AddArchiveTimestampAsync(CreateRfc3161RequestAsync, doc);
+
+        // UP TO HERE WE HAVE BASELINE LTA !!!
+
         // Verify signature
         Assert.True(signer.Verify(doc, out ETSIContextInfo cInfo)
                     && (cInfo.IsSigningTimeInValidityPeriod.HasValue && cInfo.IsSigningTimeInValidityPeriod.Value)
@@ -129,7 +148,7 @@ public async Task Test_XML_RSA_Enveloped_Timestamped_LT()
 Basically you:
 
 1. Get the signing key and/or certificate (from somewhere)
-2. Get the timestamping server's CA certificates (from somewhere)
+2. Get the timestamp server's CA certificates (from somewhere)
 3. Open a stream for the external, detached content
 4. Create a source XML document, with embedded content
 5. Create an instance of the **ETSISignedXml** class, with the signing key and hash algorithm you wish
@@ -140,7 +159,9 @@ Basically you:
 9. Get the OCSP responses for the signer and the timestamp
 10. Attach the OCSP responses and the additional certificates to the signature, using method **AddValidatingMaterial**
     NB! At this point you have a **Baseline-LT** signature
-11.  OPTIONAL: Verify the signature. The method returns true / false, based only on cryptographic verification of the digest and the digital signature. 
+11. Call the **AddArchiveTimestampAsync** method to add an archive timestamp to the signature
+    NB! At this point you have a **Baseline-LTA** signature
+12.  OPTIONAL: Verify the signature. The method returns true / false, based only on cryptographic verification of the digest and the digital signature. 
    
 Please refer to the test class **TestETSIXml**. There are several test methods that show how to use the class for different scenarios - Baseline-T (with timestamp) and Baseline-LT (with timestamp and a LT-level). You can use them as a reference and you can see how to get the rest of CA certificates and OCSP data (as these generally fall outside of the scope of the library).
 
@@ -150,6 +171,7 @@ In the previous article [ETSI JSON Signatures](https://github.com/agyonov/Crypto
 You **must** start from there, because the general idea is to have a baseline signature and then to enhance it with a:
 - timestamp (for **Baseline-T**)
 - additional certificates and OCSP responses (for **Baseline-LT**)
+- archive timestamp (for **Baseline-LTA**)
 
 For this purpose there are two additional methods in the `ETSISigner` class:
 
@@ -168,8 +190,20 @@ public async Task AddTimestampAsync(Func<byte[], CancellationToken, Task<byte[]>
 /// <param name="additionalCerts">Additional certificates, not included up until now</param>
 /// <param name="rVals">Revocation status values, for all certificates (signer and chain, timestamp and chain)</param>
 public void AddValidatingMaterial(X509Certificate2[] additionalCerts, ETSIrVals? rVals = null);
+
+/// <summary>
+/// Add archive timestamping. Mainly to produce the JADES BASELINE-LTA signature
+/// </summary>
+/// <param name="funcAsync">Async function that calls Timestamping server, with input data and returns 
+/// response from the server</param>
+/// <param name="attachement">In case of detached signature, with no payload option, provide the attachment, to be used as payload</param>
+public async Task AddArchiveTimestampAsync(Func<byte[], CancellationToken, Task<byte[]>> funcAsync, byte[]? attachement = null, CancellationToken ct = default);
 ```
-As you can see, the `AddTimestampAsync` method is used to add a timestamp to the signature (thus producing **Baseline-T** signature). The `AddValidatingMaterial` method is used to add additional certificates and OCSP responses to the signature (thus producing  **Baseline-LT** signature).
+As you can see, the `AddTimestampAsync` method is used to add a timestamp to the signature (thus producing **Baseline-T** signature).
+
+The `AddValidatingMaterial` method is used to add additional certificates and OCSP responses to the signature (thus producing  **Baseline-LT** signature).
+
+The `AddArchiveTimestampAsync` method is used to add archive timestamp to the signature (thus producing  **Baseline-LTA** signature).
 
 In the test project you can find examples how to use the methods. The examples are in the **CryptoEx.Tests.TestETSI** file.
 
@@ -274,19 +308,21 @@ Basically you:
 7. Get the OCSP responses for the signer and the timestamp
 8. Attach the OCSP responses and the additional certificates to the signature, using method **AddValidatingMaterial**
     NB! At this point you have a **Baseline-LT** signature
-9. Encode the JWS
-10. Optionally - Verify the JWS
+9. Call the **AddArchiveTimestampAsync** method to add an archive timestamp to the signature
+    NB! At this point you have a **Baseline-LTA** signature
+10. Encode the JWS
+11. Optionally - Verify the JWS
    
 Please refer to the test class **TestETSI**. There are several test methods that show how to use the class for different scenarios - Baseline-T (with timestamp) and Baseline-LT (with timestamp and a LT-level). You can use them as a reference and you can see how to get the rest of CA certificates and OCSP data (as these generally fall outside of the scope of the library).
 
 ## Some implementation details
 
-The thing with the **Baseline-T** and **Baseline-LT** levels is that you need to have a timestamp and additional certificates and OCSP responses. 
+The thing with the **Baseline-T**, **Baseline-LT** and **Baseline-LTA** levels is that you need to have a timestamp and additional certificates and OCSP responses. 
 
 The timestamp is a separate thing and you can get it from a timestamping server. 
 
 The additional certificates and OCSP responses are generally not part of the signature itself, but are part of the validation process.
 
-The aquiaring of the timestamp and the OCSP responses is generally outside of the scope of the library. But for testing purposes and for the examples in the test project, I have included some methods that show how to get the OCSP responses and how to create a timestamp request and get the response. 
+The acquisition of the timestamp and the OCSP responses is generally outside of the scope of the library. But for testing purposes and for the examples in the test project, I have included some methods that show how to get the OCSP responses and how to create a timestamp request and get the response. 
 
 **This methods are available only in the test project** as they are not part of the library's scope! You can see the code in Github, but you are encouraged to use/create your on program logic that fulfills these step and that probably will better suit you case.
