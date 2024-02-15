@@ -16,4 +16,4 @@
 
 [EdDSA for JWS and jAdES](https://github.com/agyonov/CryptoEx/wiki/EdDSA-for-JWS-&-jAdES)
 
-[ETSI Baseline-T, Baseline-LT & Baseline-LTA level signatures](https://github.com/agyonov/CryptoEx/wiki/ETSI-BASELINET-LT)
+[ETSI Baseline-T, Baseline-LT & Baseline-LTA level signatures](https://github.com/agyonov/CryptoEx/wiki/ETSI-BASELINE-T-LT-LTA)
