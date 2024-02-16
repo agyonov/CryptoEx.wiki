@@ -66,7 +66,7 @@ The `AddArchiveTimestampAsync` method is used to add archive timestamp to the si
 
 In the test project you can find examples how to use the methods. The examples are in the **CryptoEx.Tests.TestETSIXml** file.
 
-For example here is how to sign and verify an enveloped XML document to **Baseline-LT** level:
+For example here is how to sign an enveloped XML document sequentially to **Baseline-T**, **Baseline-LT** & **Baseline-LTA** levels:
 
 ```csharp
 public async Task Test_XML_RSA_Enveloped_Timestamped_LT()
