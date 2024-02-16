@@ -14,7 +14,7 @@ The .NET standard library (System.Security.Cryptography.Xml) has a corresponding
 
 ## The solution
 
-The solution is to extend the **System.Security.Cryptography.Xml** and to implement program logic by your own. The logic has to receive an **Id** value (the value of the **Uri** property of the *Reference* class) and to return a XML element that corresponds to that *Id* value. This XML element is then used to calculate the digest value of the *Reference* element.
+The solution is to extend the **System.Security.Cryptography.Xml** and to implement program logic on your own. The logic has to receive an **Id** value (the value of the **Uri** property of the *Reference* class) and to return a XML element that corresponds to that *Id* value. This XML element is then used to calculate the digest value of the *Reference* element.
 
 **NB** The returned XML element may be or may be not part of the original XML document - it may be part of the *Signed XML* document.
 
@@ -68,7 +68,7 @@ This method receives  **Id** value, which corresponds to the **Uri** value of th
 
 ## Example usage
 
-As and example - usage of the above scheme can be found in the current library when signing XMLs according to the European union's **XML Advanced Electronic Signatures - xAdES** standard. Specification of the standard can be found at [XML Advanced Electronic Signatures (XAdES)](https://www.w3.org/TR/XAdES/)
+As and example - usage of the above scheme can be found in the current library when signing XMLs according to the European union's **XML Advanced Electronic Signatures - XAdES** standard. Specification of the standard can be found at [XML Advanced Electronic Signatures (XAdES)](https://www.w3.org/TR/XAdES/)
 
  Namely the class **ETSISignedXml**. It uses the **SignedXmlExt** class to sign the XML document. 
  
@@ -121,7 +121,7 @@ As and example - usage of the above scheme can be found in the current library w
     }
  ```
 
-The whole thing is that, according to the specification, you have an **external** (to the source XML) element - *<xades:QualifyingProperties>* that must hold some additional data (XML properties), which properties, must also be signed! The element *<xades:QualifyingProperties>* must be placed into an *<Object>* element, which is part of the *<Signature>* element. 
+The whole thing is that, according to the specification, you have an **external** (to the source XML) element - *<xades:QualifyingProperties>* that must hold some additional data (XML properties), which properties, must also be signed! The element *<xades:QualifyingProperties>* must be placed into an **Object** element, which is part of the **Signature** element. 
 
 These are collected in a XML element called *<xades:SignedProperties>* that has an attribute **Id="id-xades-signed-properties"** that must be referenced in the second `<Reference>` element, with attribute **URI="#id-xades-signed-properties"**.
 
@@ -204,4 +204,4 @@ The point is to provide you with a working example of how to sign XML documents 
 
 Just use the provided by the library **SignedXmlExt** class and extend it with your own implementation of the **GetIdElementDelegate** delegate.
 
-As, for xAdES, there are additional more specific topics in the current Wiki.
+As, for XAdES, there are additional more specific topics in the current Wiki.

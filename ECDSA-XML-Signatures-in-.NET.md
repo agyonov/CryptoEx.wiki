@@ -14,7 +14,7 @@ The key thing, done by `CryptoEx` library, in extending the standard `System.Sec
 
 These child, extension classes may be found in the namespace `CryptoEx.XML`.
 
-They actually bind and describe to the .NET standard library, which algorithms to use when you want to sign or very XML by using ECDSA keys. 
+They actually bind and describe to the .NET standard library, which algorithms to use when you want to sign or verify XML by using ECDSA keys. 
 
 The actual *binding* is done in this way:
 
@@ -32,7 +32,7 @@ And you can see it in the static constructor of the `CryptoEx.XML.SignedXmlExt` 
 
 ## Client usage of the CryptoEx.XML.SignedXmlExt class
 
-The current project has a class `CryptoEx.XML.SignedXmlExt` that is direct descendant of the standard's library class - `System.Security.Cryptography.Xml.SignedXml`.
+The current project has a class `CryptoEx.XML.SignedXmlExt` that is direct descendant of the standard library's class - `System.Security.Cryptography.Xml.SignedXml`.
 
 This class extends the standard library and has two basic purposes:
 - To enable usage of ECDSA keys
@@ -42,4 +42,4 @@ If you are only interested in the first option then just use the `SignedXmlExt` 
 
 For the additional, external `Reference` XML entries there is an other Wiki page here - you may look at it for details.
 
-**NB** The both features (ECDSA & References) are heavily used by the current project when implementing the European Union's [xAdES](https://www.w3.org/TR/XAdES/) specification.
+**NB** The both features (ECDSA & References) are heavily used by the current project when implementing the European Union's [XAdES](https://www.w3.org/TR/XAdES/) specification.

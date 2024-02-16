@@ -94,7 +94,7 @@ For examples with full list of methods you can look at the accompanying test pro
 
 Well, interesting sample with large files and detached signatures.
 
-You see, with JSON Web Signatures and jAdES you basically (on several places) have to:
+You see, with JSON Web Signatures and JAdES you basically (on several places) have to:
 
 1. Base64Url encode the data
 2. Calculate HASH on Base64Url encoded data

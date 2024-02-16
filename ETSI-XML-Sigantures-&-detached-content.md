@@ -57,22 +57,7 @@ public bool Verify(XmlDocument payload, out ETSIContextInfo cInfo);
 /// <returns>True signature is valid. False - no it is invalid</returns>
 public bool VerifyDetached(Stream attachement, XmlDocument payload, out ETSIContextInfo cInfo);
 
-/// <summary>
-/// Add timestamping. Mainly to produce the XADES BASELINE-T signature
-/// </summary>
-/// <param name="funcAsync">Async function that calls Timestamping server, with input data and returns 
-/// response from the server
-/// </param>
-/// <param name="signedDoc">The signed document</param>
-public async Task AddTimestampAsync(Func<byte[], CancellationToken, Task<byte[]>> funcAsync, XmlDocument signedDoc, CancellationToken ct = default);
-
-/// <summary>
-/// Add some additional data objects for validation. Mainly to produce the XADES BASELINE-LT signature
-/// </summary>
-/// <param name="additionalCerts">Additional certificates, not included up until now</param>
-/// <param name="ocspVals">Revocation status values, for all certificates (signer and chain, timestamp and chain). Raw RFC 6960 responses</param>
-/// <param name="signedDoc">The signed document</param>
-public void AddValidatingMaterial(XmlDocument signedDoc, X509Certificate2[] additionalCerts, List<byte[]>? ocspVals = null);
+... and some more
 ```
 In the test project you can find examples how to use the methods. The examples are in the **CryptoEx.Tests.TestETSIXml** file.
 
@@ -125,7 +110,7 @@ Basically you:
 6. Append the signature to the source XML document
 7. OPTIONAL: Verify the signature. The method returns true / false, based only on cryptographic verification of the digest and the digital signature. 
    
-   BUT, the method also returns a **ETSIContextInfo** object, that contains additional information about the signature and the signing certificate. You can use it to further check if the signing certificate is valid, if the signing time is in the validity period, etc...
+   BUT, the method also returns a **ETSIContextInfo** object, that contains additional information about the signature and the signing certificate, optionally timestamp. You can use it to further check if the signing certificate is valid, if the signing time is in the validity period, etc...
    
 In the test class **TestETSIXml** there are several test methods that show how to use the class for different scenarios - Only embedded content, only detached content, ECDSA. You can use them as a reference.
 

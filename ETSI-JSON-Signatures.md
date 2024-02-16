@@ -1,8 +1,8 @@
 ## Preface
 
-EU has standardized the JSON Signature format in [ETSI TS 119 182-1](https://www.etsi.org/deliver/etsi_ts/119100_119199/11918201/01.01.01_60/ts_11918201v010101p.pdf). It is based on the [JSON Web Signature (JWS)](https://tools.ietf.org/html/rfc7515) standard. The ETSI standard adds a few additional requirements to the JWS standard and is also knows as *JSON advanced digital signatures - jAdES*. 
+EU has standardized the JSON Signature format in [ETSI TS 119 182-1](https://www.etsi.org/deliver/etsi_ts/119100_119199/11918201/01.01.01_60/ts_11918201v010101p.pdf). It is based on the [JSON Web Signature (JWS)](https://tools.ietf.org/html/rfc7515) standard. The ETSI standard adds a few additional requirements to the JWS standard and is also knows as *JSON advanced digital signatures - JAdES*. 
 
-This library implements a class **CryptoEx.JWS.ETSI.ETSISigner** that may be used to produce and verify jAdES compliant signatures.
+This library implements a class **CryptoEx.JWS.ETSI.ETSISigner** that may be used to produce and verify JAdES compliant signatures.
 
 The class is **ready to use for basic and most common scenarios**. And in the current Wiki topic it is shown how to use it. 
 
@@ -53,21 +53,6 @@ public class ETSISigner : JWSSigner
     /// After calling 'Decode' and before calling 'Sign' you MUST call this method! 'Veryfy...' calls this method internally.
     /// </summary>
     public override void Clear();
-
-    /// <summary>
-    /// Add timestamping. Mainly to produce the XADES BASELINE-T signature
-    /// </summary>
-    /// <param name="funcAsync">Async function that calls Timestamping server, with input data and returns 
-    /// response from the server
-    /// </param>
-    public async Task AddTimestampAsync(Func<byte[], CancellationToken, Task<byte[]>> funcAsync, CancellationToken ct = default);
-
-    /// <summary>
-    /// Add some additional data objects for validation. Mainly to produce the XADES BASELINE-LT signature
-    /// </summary>
-    /// <param name="additionalCerts">Additional certificates, not included up until now</param>
-    /// <param name="rVals">Revocation status values, for all certificates (signer and chain, timestamp and chain)</param>
-    public void AddValidatingMaterial(X509Certificate2[] additionalCerts, ETSIrVals? rVals = null);
 
     /// <summary>
     /// Digitally sign the attachement, optional payload and protected header in detached mode
@@ -155,7 +140,7 @@ public class ETSISigner : JWSSigner
 }
 ```
 
-As you may see it extends the base class **CryptoEx.JWS.JWSSigner**, the same way as **jAdES** standard extends the **JWS** standard.
+As you may see it extends the base class **CryptoEx.JWS.JWSSigner**, the same way as **JAdES** standard extends the **JWS** standard.
 
 Basically you can use the class with steps like these:
 

@@ -93,7 +93,7 @@ signer.Verify<JWSHeader>(new AsymmetricAlgorithm[] { pubKey! }, null);
 
 As you can see (if you compare it with the usage of the base classes [JSON Web Signature JWS](https://github.com/agyonov/CryptoEx/wiki/JSON-Web-Signature-JWS)) the main difference is just when instantiating the new class - `JWSSignerEd`.
 
-The same is true and for the jAdES signatures. Basically:
+The same is true and for the JAdES signatures. Basically:
 
 ```csharp
 // Get EdDSA key - from PFX
@@ -117,7 +117,7 @@ Again (if you compare it with the usage of the base classes [ETSI JSON Signature
 
 ### Some comment on the approach taken
 
-The approach taken in bringing the support for EdDSA (see [Ed Algorithms in .NET similar way](https://github.com/agyonov/CryptoEx/wiki/Ed-Algorithms-in-Dotnet-similar-way)) as a `facade` to **Bouncy Castle** library pays very well in extending base JWS and jAdES functionality to support EdDSA. 
+The approach taken in bringing the support for EdDSA (see [Ed Algorithms in .NET similar way](https://github.com/agyonov/CryptoEx/wiki/Ed-Algorithms-in-Dotnet-similar-way)) as a `facade` to **Bouncy Castle** library pays very well in extending base JWS and JAdES functionality to support EdDSA. 
 
 It is:
 

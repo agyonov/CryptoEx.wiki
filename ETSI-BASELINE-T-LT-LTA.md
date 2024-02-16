@@ -22,7 +22,7 @@ Tested & verified with [DSS Demonstration WebApp](https://ec.europa.eu/digital-b
 #### XML Signature
 
 In the previous article [ETSI XML Sigantures and detached content](https://github.com/agyonov/CryptoEx/wiki/ETSI-XML-Sigantures-&-detached-content), you can see how to create an XML signature of a level **Baseline-B**.
-You **must** start from there, because the general idea is to have a baseline signature and then to enhance it with a:
+You **must** start from there, because the general idea is to have a baseline signature and then to enhance it, sequentially,  with a:
 - timestamp (for **Baseline-T**)
 - additional certificates and OCSP responses (for **Baseline-LT**)
 - archive timestamp (for **Baseline-LTA**)
@@ -64,9 +64,9 @@ The `AddValidatingMaterial` method is used to add additional certificates and OC
 
 The `AddArchiveTimestampAsync` method is used to add archive timestamp to the signature (thus producing  **Baseline-LTA** signature).
 
-In the test project you can find examples how to use the methods. The examples are in the **CryptoEx.Tests.TestETSIXml** file.
+In the test project you can find example how to use the methods. The example are in the **CryptoEx.Tests.TestETSIXml** file.
 
-For example here is how to sign an enveloped XML document sequentially to **Baseline-T**, **Baseline-LT** & **Baseline-LTA** levels:
+Here is how to sign an enveloped XML document sequentially to **Baseline-T**, **Baseline-LT** & **Baseline-LTA** levels:
 
 ```csharp
 public async Task Test_XML_RSA_Enveloped_Timestamped_LT()
@@ -149,26 +149,22 @@ Basically you:
 
 1. Get the signing key and/or certificate (from somewhere)
 2. Get the timestamp server's CA certificates (from somewhere)
-3. Open a stream for the external, detached content
-4. Create a source XML document, with embedded content
-5. Create an instance of the **ETSISignedXml** class, with the signing key and hash algorithm you wish
-6. Sign the source XML document with the detached content
-7. Append the signature to the source XML document
-8. Call the **AddTimestampAsync** method to add a timestamp to the signature
-   NB! At this point you have a **Baseline-T** signature
-9. Get the OCSP responses for the signer and the timestamp
-10. Attach the OCSP responses and the additional certificates to the signature, using method **AddValidatingMaterial**
-    NB! At this point you have a **Baseline-LT** signature
-11. Call the **AddArchiveTimestampAsync** method to add an archive timestamp to the signature
-    NB! At this point you have a **Baseline-LTA** signature
-12.  OPTIONAL: Verify the signature. The method returns true / false, based only on cryptographic verification of the digest and the digital signature. 
+3. Create a source XML document, with embedded content
+4. Create an instance of the **ETSISignedXml** class, with the signing key and hash algorithm you wish
+5. Sign the source XML document
+6. Append the signature to the source XML document
+7. Call the **AddTimestampAsync** method to add a timestamp to the signature. NB! At this point you have a **Baseline-T** signature
+8.  Get the OCSP responses for the signer and the timestamp
+9.  Attach the OCSP responses and the additional certificates to the signature, using method **AddValidatingMaterial**. NB! At this point you have a **Baseline-LT** signature
+10. Call the **AddArchiveTimestampAsync** method to add an archive timestamp to the signature. NB! At this point you have a **Baseline-LTA** signature
+11.  OPTIONAL: Verify the signature. The method returns true / false, based only on cryptographic verification of the digest and the digital signature. 
    
-Please refer to the test class **TestETSIXml**. There are several test methods that show how to use the class for different scenarios - Baseline-T (with timestamp) and Baseline-LT (with timestamp and a LT-level). You can use them as a reference and you can see how to get the rest of CA certificates and OCSP data (as these generally fall outside of the scope of the library).
+Please refer to the test class **TestETSIXml**. There are several test methods that show how to use the class for different scenarios - Baseline-T (with timestamp), Baseline-LT (with timestamp and a LT-level) and Baseline-LTA (with archive timestamp). You can use them as a reference and you can see how to get the rest of CA certificates and OCSP data (as these generally fall outside of the scope of the library).
 
 #### JSON Signature
 
 In the previous article [ETSI JSON Signatures](https://github.com/agyonov/CryptoEx/wiki/ETSI-JSON-Signatures), you can see how to create a JSON signature of a level **Baseline-B**.
-You **must** start from there, because the general idea is to have a baseline signature and then to enhance it with a:
+You **must** start from there, because the general idea is to have a baseline signature and then to sequentially enhance it with a:
 - timestamp (for **Baseline-T**)
 - additional certificates and OCSP responses (for **Baseline-LT**)
 - archive timestamp (for **Baseline-LTA**)
@@ -207,7 +203,7 @@ The `AddArchiveTimestampAsync` method is used to add archive timestamp to the si
 
 In the test project you can find examples how to use the methods. The examples are in the **CryptoEx.Tests.TestETSI** file.
 
-For example here is how to sign and verify JSON to **Baseline-LT** level:
+Here is how to sign JSON sequentially to **Baseline-T**, **Baseline-LT** & **Baseline-LTA** levels:
 ```csharp
 public async Task Test_ETSI_RSA_Timestamp_LT_Enveloped()
 {
@@ -308,17 +304,14 @@ Basically you:
 3. Create the **ETSISigner** instance
 4. Attach the certificate to the JWS
 5. Sign the payload
-6. Call the **AddTimestampAsync** method to add a timestamp to the signature
-   NB! At this point you have a **Baseline-T** signature
+6. Call the **AddTimestampAsync** method to add a timestamp to the signature. NB! At this point you have a **Baseline-T** signature
 7. Get the OCSP responses for the signer and the timestamp
-8. Attach the OCSP responses and the additional certificates to the signature, using method **AddValidatingMaterial**
-    NB! At this point you have a **Baseline-LT** signature
-9. Call the **AddArchiveTimestampAsync** method to add an archive timestamp to the signature
-    NB! At this point you have a **Baseline-LTA** signature
+8. Attach the OCSP responses and the additional certificates to the signature, using method **AddValidatingMaterial**. NB! At this point you have a **Baseline-LT** signature
+9. Call the **AddArchiveTimestampAsync** method to add an archive timestamp to the signature. NB! At this point you have a **Baseline-LTA** signature
 10. Encode the JWS
 11. Optionally - Verify the JWS
    
-Please refer to the test class **TestETSI**. There are several test methods that show how to use the class for different scenarios - Baseline-T (with timestamp) and Baseline-LT (with timestamp and a LT-level). You can use them as a reference and you can see how to get the rest of CA certificates and OCSP data (as these generally fall outside of the scope of the library).
+Please refer to the test class **TestETSI**. There are several test methods that show how to use the class for different scenarios - Baseline-T (with timestamp), Baseline-LT (with timestamp and a LT-level) and Baseline-LTA (with archive timestamp). You can use them as a reference and you can see how to get the rest of CA certificates and OCSP data (as these generally fall outside of the scope of the library).
 
 ## Some implementation details
 
@@ -326,8 +319,8 @@ The thing with the **Baseline-T**, **Baseline-LT** and **Baseline-LTA** levels i
 
 The timestamp is a separate thing and you can get it from a timestamping server. 
 
-The additional certificates and OCSP responses are generally not part of the signature itself, but are part of the validation process.
+The additional certificates and OCSP responses are generally not part of the basic signature, but are part of the advanced ETSI signatures and are needed in validation process.
 
-The acquisition of the timestamp and the OCSP responses is generally outside of the scope of the library. But for testing purposes and for the examples in the test project, I have included some methods that show how to get the OCSP responses and how to create a timestamp request and get the response. 
+The acquisition of the timestamp and the OCSP responses is outside the scope of the **CryptoEx** library. But for testing purposes and for the examples in the test project, I have included some methods with program logic, which show how to get the OCSP responses and how to create a timestamp request and get the response. 
 
-**This methods are available only in the test project** as they are not part of the library's scope! You can see the code in Github, but you are encouraged to use/create your on program logic that fulfills these step and that probably will better suit you case.
+**These methods are available only in the test project** as they are not part of the library's scope! You can see the code, of this additional "test" methods in GitHub, but you are encouraged to use/create your on program logic that fulfills these step and that probably will better suit you case.

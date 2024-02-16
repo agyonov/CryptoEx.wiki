@@ -25,7 +25,7 @@ I do believe the above is a good, balanced approach.
 
 ### JWK, JWS, jAdES
 
- Also, I have extended the **JWS** and **jAdES** classes from the `CryptoEx` library to support the Ed algorithms. You can read another Wiki page about this - [EdDSA for JWS and jAdES](https://github.com/agyonov/CryptoEx/wiki/EdDSA-for-JWS-&-jAdES).
+ Also, I have extended the **JWS** and **JAdES** classes from the `CryptoEx` library to support the Ed algorithms. You can read another Wiki page about this - [EdDSA for JWS and jAdES](https://github.com/agyonov/CryptoEx/wiki/EdDSA-for-JWS-&-jAdES).
 
  ### Some class diagrams
 
@@ -213,6 +213,6 @@ Major steps are the same as Elliptic-Curve Digital Signature Algorithm. The diff
     2. Read the public key from PEM, JWK, X509 Certificate or other source
     3. Verify the message - using the signature and original message
 
-### Next - JWS, JWK and jAdES
+### Next - JWS, JWK and JAdES
 
 In the current project `CryptoEx.Ed` I have also extended the logic from the core library `CryptoEx`, related to JSON signatures, to support EdDSA. So if you are interested in these topics, please, refer to the next Wiki page.
