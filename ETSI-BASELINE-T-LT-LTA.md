@@ -27,7 +27,7 @@ You **must** start from there, because the general idea is to have a baseline si
 - additional certificates and OCSP responses (for **Baseline-LT**)
 - archive timestamp (for **Baseline-LTA**)
 
-For this purpose there are two additional methods in the `ETSISignedXml` class:
+For this purpose there are three additional methods in the `ETSISignedXml` class:
 
 ```csharp
 /// <summary>
@@ -173,7 +173,7 @@ You **must** start from there, because the general idea is to have a baseline si
 - additional certificates and OCSP responses (for **Baseline-LT**)
 - archive timestamp (for **Baseline-LTA**)
 
-For this purpose there are two additional methods in the `ETSISigner` class:
+For this purpose there are three additional methods in the `ETSISigner` class:
 
 ```csharp
 /// <summary>
@@ -285,6 +285,11 @@ public async Task Test_ETSI_RSA_Timestamp_LT_Enveloped()
         signer.AddValidatingMaterial(timeStampCerts, eTSIrVals);
 
         // UP TO HERE WE HAVE BASELINE LT !!!
+
+        // Add archive timestamp
+        await signer.AddArchiveTimestampAsync(CreateRfc3161RequestAsync);
+
+        // UP TO HERE WE HAVE BASELINE LTA !!!
 
         // Encode - produce JWS
         var jSign = signer.Encode(JWSEncodeTypeEnum.Full);
