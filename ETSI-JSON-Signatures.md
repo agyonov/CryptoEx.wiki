@@ -176,7 +176,9 @@ Basically you:
 3. Attach the certificate to the JWS
 4. Sign the payload
 5. Encode the JWS
-6. Optionally - Verify the JWS
+6. Optionally - Verify the JWS. The method returns true / false, based only on cryptographic verification of the digest and the digital signature. 
+   
+   BUT, the method also returns a **ETSIContextInfo** object, that contains additional information about the signature and the signing certificate, optionally timestamp. You can use it to further check if the signing certificate is valid, if the signing time is in the validity period, etc...
    
 **NB** Please, refer to the test methods in the class **CryptoEx.Tests.TestETSI** for more examples and check out the implementation code in the library itself for insights.
 
